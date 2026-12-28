@@ -18,7 +18,7 @@ class UpdateFailureTest {
 
     @Test
     fun `a failure keeps its message and release page until consumed`() {
-        val page = "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next"
+        val page = "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next"
         UpdateFailures.report(R.string.update_failed, page)
         val stored = UpdateFailures.current.value!!
         assertEquals(R.string.update_failed, stored.messageRes)

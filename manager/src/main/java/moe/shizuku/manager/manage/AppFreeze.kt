@@ -10,7 +10,7 @@ import moe.shizuku.manager.utils.UserHandleCompat
 /**
  * Suspends and unsuspends an app from its details screen.
  *
- * When "Freeze with device policy" is on and Shizuku-Next is the Device Owner or Profile Owner,
+ * When "Freeze with device policy" is on and Kitsu Next is the Device Owner or Profile Owner,
  * suspending goes through device policy suspension in the manager. Otherwise, or for a work profile
  * copy, it uses the Shizuku shell suspend command. Unsuspending always tries device policy first for
  * an app that is already suspended by it, so turning the setting off cannot leave that app stuck.

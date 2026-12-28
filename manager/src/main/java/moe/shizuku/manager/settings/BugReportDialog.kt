@@ -41,7 +41,7 @@ class BugReportDialog : DialogFragment() {
             .asLink("https://github.com/thedjchi/Shizuku/wiki#troubleshooting")
 
         val issuesLink = getString(R.string.bug_report_dialog_link_issues)
-            .asLink("https://github.com/rushiranpise/Shizuku-Next/issues")
+            .asLink("https://github.com/exu-coder/Kitsu-Next/issues")
 
         binding.apply {
             updateText.applyTemplateArgs(updateLink)
@@ -174,6 +174,6 @@ class BugReportDialog : DialogFragment() {
 
     private companion object {
         /** The repository's issue templates, which is where a report should start. */
-        const val ISSUES_NEW = "https://github.com/rushiranpise/Shizuku-Next/issues/new/choose"
+        const val ISSUES_NEW = "https://github.com/exu-coder/Kitsu-Next/issues/new/choose"
     }
 }

@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -265,6 +266,7 @@ internal fun InstallerScreen(initial: ExternalApkInstaller.Source?, bottomPaddin
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tab_install)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

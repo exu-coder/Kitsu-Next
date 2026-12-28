@@ -156,7 +156,7 @@ public class ShizukuSettings {
         /** Whether the user turned Dhizuku sharing off by hand; stops auto-enable from turning it on again. */
         public static final String KEY_DHIZUKU_SHARING_USER_DISABLED = "dhizuku_sharing_user_disabled";
 
-        /** Whether Freeze uses Device Owner suspension when Shizuku-Next is the owner. */
+        /** Whether Freeze uses Device Owner suspension when Kitsu Next is the owner. */
         public static final String KEY_DPM_FREEZE_ENABLED = "dpm_freeze_enabled";
 
         /** Serialized per-app disabled API scopes: pkg:scope|scope;... */
@@ -934,7 +934,7 @@ public class ShizukuSettings {
     }
 
     /**
-     * Freeze with device policy is on by default. When on and Shizuku-Next is the Device Owner or
+     * Freeze with device policy is on by default. When on and Kitsu Next is the Device Owner or
      * Profile Owner, Suspend in app details suspends the app through device policy instead of the
      * Shizuku command.
      */

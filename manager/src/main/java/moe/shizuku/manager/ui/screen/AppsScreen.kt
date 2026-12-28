@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.pm.ApplicationInfo
 import android.util.Log
 import moe.shizuku.manager.ui.component.PillButton
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -33,6 +33,12 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
+import moe.shizuku.manager.ui.theme.Kitsu
+import moe.shizuku.manager.ui.theme.KitsuCardShape
+import moe.shizuku.manager.ui.theme.KitsuPageHeader
+import moe.shizuku.manager.ui.theme.kitsuGlass
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.filled.Sort
 import moe.shizuku.manager.ui.component.AppAlertDialog
 import androidx.compose.material3.Button
@@ -453,6 +459,7 @@ fun AppsScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         if (selectionMode && LocalWatch.current) {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = {
                     Text(
                         stringResource(R.string.batch_selected_count, selected.size),
@@ -502,6 +509,7 @@ fun AppsScreen(
             )
         } else if (selectionMode) {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = { Text(stringResource(R.string.batch_selected_count, selected.size)) },
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {
@@ -540,6 +548,7 @@ fun AppsScreen(
             )
         } else if (LocalWatch.current) {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = {
                     Text(
                         stringResource(R.string.tab_apps),
@@ -696,9 +705,8 @@ fun AppsScreen(
                 }
             )
         } else {
-            TopAppBar(
-                title = { Text(stringResource(R.string.tab_apps)) },
-                windowInsets = watchTopAppBarInsets(),
+            KitsuPageHeader(
+                title = stringResource(R.string.tab_apps),
                 actions = {
                     // Long-press and Select all exist for picking individual apps; this is
                     // the one-tap version for when every listed app should be flipped.
@@ -714,22 +722,36 @@ fun AppsScreen(
                         }) { Text(stringResource(R.string.app_management_toggle_all)) }
                     }
                     TelevisionRefreshButton(refreshing, refresh)
-                    IconButton(onClick = { sortMenu = true }) {
-                        Icon(Icons.Filled.Sort, contentDescription = null)
-                    }
-                    DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.app_management_sort_last_added)) },
-                            onClick = { sort.order = SortOrder.RECENTLY_INSTALLED; sortMenu = false }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.app_management_sort_updated)) },
-                            onClick = { sort.order = SortOrder.RECENTLY_UPDATED; sortMenu = false }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.app_management_sort_alphabetical)) },
-                            onClick = { sort.order = SortOrder.ALPHABETICAL; sortMenu = false }
-                        )
+                    Box {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .kitsuGlass(CircleShape)
+                                .clip(CircleShape)
+                                .clickable { sortMenu = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                Icons.Rounded.FilterList,
+                                contentDescription = stringResource(R.string.apps_filter_title),
+                                tint = Kitsu.TextPrimary,
+                                modifier = Modifier.size(23.dp)
+                            )
+                        }
+                        DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.app_management_sort_last_added)) },
+                                onClick = { sort.order = SortOrder.RECENTLY_INSTALLED; sortMenu = false }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.app_management_sort_updated)) },
+                                onClick = { sort.order = SortOrder.RECENTLY_UPDATED; sortMenu = false }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.app_management_sort_alphabetical)) },
+                                onClick = { sort.order = SortOrder.ALPHABETICAL; sortMenu = false }
+                            )
+                        }
                     }
                 }
             )
@@ -827,9 +849,22 @@ fun AppsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .televisionTextInput(MaterialTheme.shapes.extraLarge),
-                    placeholder = { Text(stringResource(R.string.app_management_search_hint)) },
-                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                        .televisionTextInput(CircleShape),
+                    placeholder = {
+                        Text(
+                            stringResource(R.string.app_management_search_hint),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Kitsu.TextSecondary
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            Icons.Filled.Search,
+                            contentDescription = null,
+                            tint = Kitsu.TextSecondary,
+                            modifier = Modifier.padding(start = 6.dp)
+                        )
+                    },
                     trailingIcon = {
                         // Clearing a search is the one thing you always end up wanting.
                         if (query.isNotEmpty()) {
@@ -839,10 +874,16 @@ fun AppsScreen(
                         }
                     },
                     singleLine = true,
-                    shape = MaterialTheme.shapes.extraLarge,
+                    shape = CircleShape,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     colors = OutlinedTextFieldDefaults.colors(
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary
+                        focusedContainerColor = Color(0xB30B172B),
+                        unfocusedContainerColor = Color(0xA60A1527),
+                        focusedBorderColor = Color(0xCC8FB8FF),
+                        unfocusedBorderColor = Color(0x806B8FC8),
+                        focusedTextColor = Kitsu.TextPrimary,
+                        unfocusedTextColor = Kitsu.TextPrimary,
+                        cursorColor = Kitsu.BlueBright
                     )
                 )
             }
@@ -887,74 +928,92 @@ fun AppsScreen(
                     }
                 ) {
                     Column {
-                        ListItem(
-                            modifier = Modifier.combinedClickable(
-                                onClick = {
-                                    if (selectionMode) {
-                                        selected = if (isSelected) selected - rowKey else selected + rowKey
-                                    } else {
-                                        updateGrant(pi, !granted)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .combinedClickable(
+                                    onClick = {
+                                        if (selectionMode) {
+                                            selected = if (isSelected) selected - rowKey else selected + rowKey
+                                        } else {
+                                            updateGrant(pi, !granted)
+                                        }
+                                    },
+                                    onLongClick = {
+                                        if (selectionMode) {
+                                            selected = if (isSelected) selected - rowKey else selected + rowKey
+                                        } else {
+                                            actionApp = pi
+                                        }
                                     }
-                                },
-                                onLongClick = {
-                                    if (selectionMode) {
-                                        selected = if (isSelected) selected - rowKey else selected + rowKey
-                                    } else {
-                                        actionApp = pi
-                                    }
-                                }
-                            ),
-                            leadingContent = { AppIcon(pi) },
-                            headlineContent = {
-                                Text(
-                                    runCatching { pi.applicationInfo!!.loadLabel(pm).toString() }
-                                        .getOrDefault(pi.packageName)
                                 )
-                            },
-                            // The name has the whole first line now, so a long one no longer wraps to
-                            // make room for the chip and the switch: they moved to the line under it,
-                            // with the package name giving way instead.
-                            supportingContent = {
-                                AppRowLine(pi.packageLine()) {
-                                    // The process count comes first when there is one, then the
-                                    // same chips every app list carries.
-                                    if (!selectionMode && processes.isNotEmpty()) {
-                                        ProcessCountChip(
-                                            count = processes.size,
-                                            expanded = expandedProcessUid == uid,
-                                            onClick = { toggleProcesses(uid) }
-                                        )
-                                    }
-                                    AppStatusChips(
-                                        pi,
-                                        hidden = pi.firewallKey() in launcherless,
-                                        oneTime = oneTime
-                                    )
-                                    if (disabledScopes.isNotEmpty()) {
-                                        val allowedCount = (ApiScopes.all.size -
-                                            disabledScopes.count { it in ApiScopes.all }).coerceAtLeast(0)
-                                        StatusChip(
-                                            text = stringResource(
-                                                R.string.api_scopes_badge,
-                                                allowedCount,
-                                                ApiScopes.all.size
-                                            ),
-                                            modifier = if (selectionMode) Modifier else Modifier.clickable { scopedApp = pi },
-                                            emphasis = ChipEmphasis.SOFT
-                                        )
-                                    }
-                                    if (selectionMode) {
-                                        Checkbox(checked = isSelected, onCheckedChange = null)
-                                    } else {
-                                        ExpressiveSwitch(
-                                            checked = granted,
-                                            onCheckedChange = { checked -> updateGrant(pi, checked) }
-                                        )
+                                .padding(start = 14.dp, end = 12.dp, top = 13.dp, bottom = 13.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            AppIcon(pi)
+
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = runCatching { pi.applicationInfo!!.loadLabel(pm).toString() }
+                                        .getOrDefault(pi.packageName),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Kitsu.TextPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    text = pi.packageLine(),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Kitsu.TextSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                if ((!selectionMode && processes.isNotEmpty()) || disabledScopes.isNotEmpty()) {
+                                    Spacer(Modifier.height(5.dp))
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        if (!selectionMode && processes.isNotEmpty()) {
+                                            ProcessCountChip(
+                                                count = processes.size,
+                                                expanded = expandedProcessUid == uid,
+                                                onClick = { toggleProcesses(uid) }
+                                            )
+                                        }
+                                        if (disabledScopes.isNotEmpty()) {
+                                            val allowedCount = (ApiScopes.all.size -
+                                                disabledScopes.count { it in ApiScopes.all }).coerceAtLeast(0)
+                                            StatusChip(
+                                                text = stringResource(
+                                                    R.string.api_scopes_badge,
+                                                    allowedCount,
+                                                    ApiScopes.all.size
+                                                ),
+                                                modifier = if (selectionMode) Modifier else Modifier.clickable { scopedApp = pi },
+                                                emphasis = ChipEmphasis.SOFT
+                                            )
+                                        }
                                     }
                                 }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                        )
+                            }
+
+                            if (selectionMode) {
+                                Checkbox(checked = isSelected, onCheckedChange = null)
+                            } else {
+                                AppStatusChips(
+                                    pi,
+                                    hidden = pi.firewallKey() in launcherless,
+                                    oneTime = oneTime
+                                )
+                                ExpressiveSwitch(
+                                    checked = granted,
+                                    onCheckedChange = { checked -> updateGrant(pi, checked) }
+                                )
+                            }
+                        }
                         if (expandedProcessUid == uid && processes.isNotEmpty()) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             processes.forEach { process ->

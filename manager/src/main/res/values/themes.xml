@@ -3,9 +3,10 @@
 
     <style name="Base.AppTheme.Light" parent="Theme.Material3Expressive.Light.Shizuku">
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">#B3000000</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/kitsu_window_background</item>
 
         <!-- Android 10 (API 29) attribute: ignored by older platforms, which is why it is
              declared here rather than in a values-v29 copy of the whole theme. -->
@@ -27,7 +28,8 @@
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">#B3000000</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/kitsu_window_background</item>
 
         <!-- Android 10 (API 29) attribute: ignored by older platforms, which is why it is
              declared here rather than in a values-v29 copy of the whole theme. -->

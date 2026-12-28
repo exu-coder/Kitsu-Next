@@ -1,5 +1,7 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
+import moe.shizuku.manager.ui.theme.KitsuPageHeader
 import android.content.Context
 import android.os.Build
 import androidx.annotation.StringRes
@@ -212,10 +214,7 @@ fun LabsScreen(bottomPadding: Dp, onOpenDetail: (Detail) -> Unit) {
         .sortedBy { (_, label) -> label.lowercase() }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text(stringResource(R.string.tab_labs)) },
-            windowInsets = watchTopAppBarInsets(),
-        )
+        KitsuPageHeader(title = stringResource(R.string.tab_labs))
 
         Box(
             modifier = Modifier
@@ -360,7 +359,7 @@ private fun activeFeatures(context: Context): Set<Detail> = buildSet {
         add(Detail.ACCESSIBILITY)
     }
 
-    // Dhizuku is doing something when it is switched on and Shizuku-Next is the owner.
+    // Dhizuku is doing something when it is switched on and Kitsu Next is the owner.
     if (DhizukuMode.isActive(context)) add(Detail.DHIZUKU_MODE)
 }
 

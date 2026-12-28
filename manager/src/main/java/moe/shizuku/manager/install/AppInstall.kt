@@ -201,7 +201,7 @@ object AppInstall {
     // cannot hold a second copy. Use the same flags as a path-based install.
     internal suspend fun installStream(apk: File, command: String, args: List<String> = emptyList()): Outcome {
         val size = apk.length()
-        val process = newShellProcess("$command 2>&1") ?: return Outcome.Failed("Shizuku is unavailable")
+        val process = newShellProcess("$command 2>&1") ?: return Outcome.Failed("Kitsu is unavailable")
         try {
             process.outputStream.use { out ->
                 apk.inputStream().use { input ->

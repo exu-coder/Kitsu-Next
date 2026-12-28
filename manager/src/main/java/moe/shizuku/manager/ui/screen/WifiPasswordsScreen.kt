@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -229,6 +230,7 @@ fun WifiPasswordsScreen(bottomPadding: Dp, onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tab_wifi_passwords)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

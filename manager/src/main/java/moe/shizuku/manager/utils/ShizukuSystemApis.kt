@@ -103,7 +103,7 @@ object ShizukuSystemApis {
      */
     fun queryUserInfoAsShell(userId: Int): Result<UserInfoCompat?> {
         if (!ShizukuStateMachine.isRunning()) {
-            return Result.failure(IllegalStateException("Shizuku is not running"))
+            return Result.failure(IllegalStateException("Kitsu is not running"))
         }
         return runCatching {
             UserManagerApis.getUserInfo(userId)?.let { UserInfoCompat(it.id, it.name) }
@@ -167,7 +167,7 @@ object ShizukuSystemApis {
         userId: Int
     ): Result<PackageInfo?> {
         if (!ShizukuStateMachine.isRunning()) {
-            return Result.failure(IllegalStateException("Shizuku is not running"))
+            return Result.failure(IllegalStateException("Kitsu is not running"))
         }
         return runCatching {
             PackageManagerApis.getPackageInfo(packageName, flags, userId)

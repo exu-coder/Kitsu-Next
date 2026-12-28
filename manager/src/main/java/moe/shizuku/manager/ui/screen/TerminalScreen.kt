@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -52,6 +53,7 @@ fun TerminalScreen(onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tools_terminal)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

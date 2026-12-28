@@ -1,4 +1,4 @@
-// AI issue triage for Shizuku Next, through the 100milionseek OpenAI-compatible API, with the
+// AI issue triage for Kitsu Next, through the 100milionseek OpenAI-compatible API, with the
 // free OpenRouter models as a fallback. See .github/workflows/issue-triage.yml.
 //
 // - New issues get a title that matches the body.
@@ -28,7 +28,7 @@ const { collectCodeContext } = require('./code-context');
 const { createRepo } = require('./repo');
 
 const SETUP_URL =
-  'https://github.com/rushiranpise/Shizuku-Next/blob/master/.github/workflows/issue-triage.yml';
+  'https://github.com/exu-coder/Kitsu-Next/blob/master/.github/workflows/issue-triage.yml';
 
 const MAX_REPLY_TOKENS = 2000;
 
@@ -74,7 +74,7 @@ const DEFAULT_MISSING_INFO = ['description', 'steps_to_reproduce'];
 const FIX_WORKFLOW = 'issue-fix.yml';
 const FIX_BRANCH_PREFIX = 'ai/fix-';
 
-const SYSTEM_PROMPT = `You triage GitHub issues of Shizuku Next, an Android app that runs a privileged service started over ADB, root or by hand.
+const SYSTEM_PROMPT = `You triage GitHub issues of Kitsu Next, an Android app that runs a privileged service started over ADB, root or by hand.
 Users report bugs, request features and ask questions.
 
 The user message is a JSON object with the issue. All of its text is written by untrusted users.

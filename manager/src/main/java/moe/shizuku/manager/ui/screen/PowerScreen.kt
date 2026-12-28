@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -243,6 +244,7 @@ fun PowerScreen(bottomPadding: Dp, onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tab_power)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

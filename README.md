@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.png" width="132" alt="Shizuku Next">
+<img src="docs/logo.png" width="132" alt="Kitsu Next">
 
-# Shizuku-Next
+# Kitsu Next
 
 An enhanced fork of Shizuku that lets apps use system APIs through ADB or root.
 
@@ -10,28 +10,28 @@ An enhanced fork of Shizuku that lets apps use system APIs through ADB or root.
 <img width="200" alt="Apps screen" src="docs/screenshots/apps.png">
 <img width="200" alt="Settings screen" src="docs/screenshots/settings.png">
 
-[![Stars](https://img.shields.io/github/stars/rushiranpise/Shizuku-Next?style=for-the-badge)](https://github.com/rushiranpise/Shizuku-Next/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/rushiranpise/Shizuku-Next/total?style=for-the-badge)](https://github.com/rushiranpise/Shizuku-Next/releases)
-[![Latest Stable](https://img.shields.io/github/v/release/rushiranpise/Shizuku-Next?style=for-the-badge&label=Latest%20Stable)](https://github.com/rushiranpise/Shizuku-Next/releases/latest)
-[![Latest Beta](https://img.shields.io/github/v/release/rushiranpise/Shizuku-Next?include_prereleases&style=for-the-badge&label=Latest%20Beta)](https://github.com/rushiranpise/Shizuku-Next/releases)
-[![Issues](https://img.shields.io/github/issues/rushiranpise/Shizuku-Next?style=for-the-badge)](https://github.com/rushiranpise/Shizuku-Next/issues)
-[![Crowdin](https://img.shields.io/badge/Translate-Crowdin-2e3340?style=for-the-badge&logo=crowdin)](https://crowdin.com/project/Shizuku-Next)
+[![Stars](https://img.shields.io/github/stars/exu-coder/Kitsu-Next?style=for-the-badge)](https://github.com/exu-coder/Kitsu-Next/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/exu-coder/Kitsu-Next/total?style=for-the-badge)](https://github.com/exu-coder/Kitsu-Next/releases)
+[![Latest Stable](https://img.shields.io/github/v/release/exu-coder/Kitsu-Next?style=for-the-badge&label=Latest%20Stable)](https://github.com/exu-coder/Kitsu-Next/releases/latest)
+[![Latest Beta](https://img.shields.io/github/v/release/exu-coder/Kitsu-Next?include_prereleases&style=for-the-badge&label=Latest%20Beta)](https://github.com/exu-coder/Kitsu-Next/releases)
+[![Issues](https://img.shields.io/github/issues/exu-coder/Kitsu-Next?style=for-the-badge)](https://github.com/exu-coder/Kitsu-Next/issues)
+[![Crowdin](https://img.shields.io/badge/Translate-Crowdin-2e3340?style=for-the-badge&logo=crowdin)](https://crowdin.com/project/Kitsu-Next)
 
 </div>
 
 ## About
 
-Shizuku-Next continues development of [thedjchi's Shizuku fork](https://github.com/thedjchi/Shizuku), based on the original [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku).
+Kitsu Next continues development of [thedjchi's Shizuku fork](https://github.com/thedjchi/Shizuku), based on the original [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku).
 
 It keeps Shizuku's package name and API, so compatible apps continue to work.
 
-> **Important:** This fork uses a different signing key. Uninstall the official Shizuku or thedjchi's fork before installing Shizuku-Next. A server started by the previous app may remain active until stopped or the device is rebooted.
+> **Important:** This fork uses a different signing key. Uninstall the official Shizuku or thedjchi's fork before installing Kitsu Next. A server started by the previous app may remain active until stopped or the device is rebooted.
 
 If you want the original app, visit [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku).
 
 ## Download
 
-Get the latest build from [Releases](https://github.com/rushiranpise/Shizuku-Next/releases).
+Get the latest build from [Releases](https://github.com/exu-coder/Kitsu-Next/releases).
 
 ## Features
 
@@ -96,11 +96,11 @@ The app requests permissions for features such as notifications, background serv
 
 ## Translations
 
-Help translate Shizuku-Next on [Crowdin](https://crowdin.com/project/Shizuku-Next). See [`docs/translations.md`](docs/translations.md) for translation details.
+Help translate Kitsu Next on [Crowdin](https://crowdin.com/project/Kitsu-Next). See [`docs/translations.md`](docs/translations.md) for translation details.
 
 ## Support the project
 
-Shizuku-Next is free and contains no ads. If you'd like to support development, you can [buy me a coffee](https://www.buymeacoffee.com/rushiranpise).
+Kitsu Next is free and contains no ads. If you'd like to support development, you can [buy me a coffee](https://www.buymeacoffee.com/rushiranpise).
 
 Please also consider supporting the upstream projects: [thedjchi](https://www.buymeacoffee.com/thedjchi) and [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku).
 
@@ -115,8 +115,8 @@ Shizuku may run with different privileges depending on the start method. Check t
 ### Build
 
 ```bash
-git clone --recurse-submodules https://github.com/rushiranpise/Shizuku-Next.git
-cd Shizuku-Next
+git clone --recurse-submodules https://github.com/exu-coder/Kitsu-Next.git
+cd Kitsu Next
 ./gradlew :manager:assembleDebug
 ```
 
@@ -158,10 +158,10 @@ Licensed under [Apache License 2.0](LICENSE).
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=rushiranpise%2Fshizuku-next&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=rushiranpise%2Fkitsu-next&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rushiranpise/shizuku-next&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rushiranpise/shizuku-next&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rushiranpise/shizuku-next&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rushiranpise/kitsu-next&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rushiranpise/kitsu-next&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rushiranpise/kitsu-next&type=date&legend=top-left" />
  </picture>
 </a>

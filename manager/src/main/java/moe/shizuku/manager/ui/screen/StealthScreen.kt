@@ -5,6 +5,7 @@
 
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -202,6 +203,7 @@ fun StealthScreen(onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize().imePadding()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tools_stealth)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

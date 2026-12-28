@@ -76,14 +76,14 @@ class DisplayNameTest {
 
     @Test
     fun `an update keeps a name that was chosen`() {
-        assertEquals("My Shizuku", displayNameToKeep("My Shizuku", "Shizuku-Next"))
+        assertEquals("My Shizuku", displayNameToKeep("My Shizuku", "Kitsu Next"))
     }
 
     @Test
     fun `an update leaves the label alone when no name was chosen`() {
         // The same string both ways means the copy was never named, and writing a literal over the
         // resource would pin the label to whatever locale the update happened in.
-        assertNull(displayNameToKeep("Shizuku-Next", "Shizuku-Next"))
+        assertNull(displayNameToKeep("Kitsu Next", "Kitsu Next"))
     }
 
     @Test

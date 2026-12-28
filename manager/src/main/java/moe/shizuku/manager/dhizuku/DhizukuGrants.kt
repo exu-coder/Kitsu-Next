@@ -8,7 +8,7 @@ import moe.shizuku.manager.ShizukuApplication
 import moe.shizuku.manager.utils.Diag
 
 /**
- * Apps the user allowed to use Shizuku-Next as their Dhizuku server.
+ * Apps the user allowed to use Kitsu Next as their Dhizuku server.
  *
  * Ported from ShizukuPlus, with one deliberate difference: this store is the only source of
  * Dhizuku access. A Shizuku grant does not give Dhizuku access and a Dhizuku grant does not

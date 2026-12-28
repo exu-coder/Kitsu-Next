@@ -3,7 +3,7 @@
 The app's strings live in [`manager/src/main/res/values/strings.xml`](../manager/src/main/res/values/strings.xml), and
 translations come from Crowdin.
 
-- Project: **Shizuku-Next** (id `935085`), source language `en`, mapped by [`crowdin.yml`](../crowdin.yml)
+- Project: **Kitsu Next** (id `935085`), source language `en`, mapped by [`crowdin.yml`](../crowdin.yml)
 - Two GitHub Actions do the syncing (`.github/workflows/crowdin.yml` and
   `translations-merge.yml`); nothing has to be run locally
 
@@ -340,7 +340,7 @@ six costs nothing while they are empty.
 ## The Russian that arrived as resource ids
 
 Two issues opened the same morning turned out to be one problem seen from two sides. **#31** was a
-Russian speaker who opened <https://crowdin.com/project/Shizuku-Next/ru> and found no `strings.xml`
+Russian speaker who opened <https://crowdin.com/project/Kitsu-Next/ru> and found no `strings.xml`
 at all. **#29** was a contributor attaching a "Russian full translate for v14.0.9". Both come down
 to the same thing: this app's Russian ships from `values-ru`, and the target that had been writing
 that folder was `ru-BY`, "Russian, Belarus" - the plain `ru` target, the one the website sends a

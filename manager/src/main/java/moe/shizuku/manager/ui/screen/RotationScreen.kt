@@ -2,6 +2,7 @@
 
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.pm.PackageInfo
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -258,6 +259,7 @@ fun RotationScreen(bottomPadding: Dp, onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = {
                 Column {
                     Text(

@@ -15,7 +15,7 @@ import rikka.shizuku.SystemServiceHelper
  * approach of calling ITelephony through a binder wrapped by ShizukuBinderWrapper, the method
  * names and the user reason code follow NetToggle by Dhangofa
  * (https://github.com/Dhangofa/NetToggle). The reflection code is a separate Kotlin
- * implementation for Shizuku Next and tries the method shapes that different Android versions
+ * implementation for Kitsu Next and tries the method shapes that different Android versions
  * and ROMs declare.
  */
 internal object NetworkModeBinder {

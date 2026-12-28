@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.os.Build
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -75,6 +76,7 @@ fun ModuleWebUiScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(module.name) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

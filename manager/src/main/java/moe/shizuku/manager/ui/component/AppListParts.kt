@@ -4,6 +4,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,6 +22,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.shadow
+import moe.shizuku.manager.ui.theme.Kitsu
+import moe.shizuku.manager.ui.theme.KitsuBlueButtonBrush
+import moe.shizuku.manager.ui.theme.KitsuQuietButtonBrush
+
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -92,27 +100,44 @@ fun AppFilterChip(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Surface(
+    val chipShape = CircleShape
+    val rim = if (selected) {
+        Brush.verticalGradient(listOf(Color(0xD9C4E0FF), Color(0x7789B6FF), Color(0xAA4C8BFF)))
+    } else {
+        Brush.verticalGradient(listOf(Color(0xAA8FB0DD), Color(0x445E7CA8), Color(0x556F93C8)))
+    }
+    Box(
         modifier = modifier
-            .heightIn(min = 34.dp)
-            .clip(MaterialTheme.shapes.large)
+            .then(if (fill) Modifier.fillMaxWidth() else Modifier)
+            .heightIn(min = 44.dp)
+            .then(
+                if (selected) {
+                    Modifier.shadow(
+                        elevation = 12.dp,
+                        shape = chipShape,
+                        clip = false,
+                        ambientColor = Kitsu.BlueGlow.copy(alpha = 0.65f),
+                        spotColor = Kitsu.BlueGlow.copy(alpha = 0.75f)
+                    )
+                } else Modifier
+            )
+            .clip(chipShape)
+            .then(
+                if (selected) {
+                    Modifier.background(KitsuBlueButtonBrush)
+                } else {
+                    Modifier.background(KitsuQuietButtonBrush)
+                }
+            )
+            .border(1.dp, rim, chipShape)
             .selectable(selected = selected, enabled = enabled, role = Role.Tab, onClick = onClick),
-        shape = MaterialTheme.shapes.large,
-        color = if (selected) {
-            MaterialTheme.colorScheme.secondaryContainer
-        } else {
-            Color.Transparent
-        },
-        border = BorderStroke(
-            1.dp,
-            if (selected) Color.Transparent else MaterialTheme.colorScheme.outlineVariant
-        )
+        contentAlignment = Alignment.Center
     ) {
         Row(
             modifier = if (fill) {
-                Modifier.fillMaxWidth().padding(horizontal = 6.dp)
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp)
             } else {
-                Modifier.padding(horizontal = 12.dp)
+                Modifier.padding(horizontal = 18.dp, vertical = 8.dp)
             },
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
@@ -122,11 +147,7 @@ fun AppFilterChip(
                 modifier = if (fill) Modifier.weight(1f) else Modifier,
                 style = MaterialTheme.typography.labelLarge,
                 textAlign = TextAlign.Center,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onSecondaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
+                color = if (selected) Color.White else Kitsu.TextPrimary,
                 maxLines = 1,
                 fillWidth = fill
             )
@@ -134,7 +155,7 @@ fun AppFilterChip(
             // as one row of names, and the count for the one you picked is the count you
             // were asking about. It also leaves the label the room it needs to stay whole.
             if (selected) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(7.dp))
                 CountBadge(count, selected)
             }
         }
@@ -150,18 +171,16 @@ fun AppFilterChip(
 fun CountBadge(count: Int, selected: Boolean) {
     Box(
         modifier = Modifier
-            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
-            .clip(MaterialTheme.shapes.small)
-            // Background before padding, so the tint covers the whole chip and not just
-            // the space the digits take up inside it.
+            .defaultMinSize(minWidth = 22.dp, minHeight = 22.dp)
+            .clip(CircleShape)
             .background(
                 if (selected) {
-                    MaterialTheme.colorScheme.primary
+                    Color(0xFFBBDDFF)
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerHighest
+                    Color(0xFF17283F)
                 }
             )
-            .padding(horizontal = 5.dp),
+            .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -169,9 +188,9 @@ fun CountBadge(count: Int, selected: Boolean) {
             style = MaterialTheme.typography.labelSmall,
             maxLines = 1,
             color = if (selected) {
-                MaterialTheme.colorScheme.onPrimary
+                Color(0xFF0B3B9A)
             } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
+                Kitsu.TextPrimary
             }
         )
     }
@@ -299,38 +318,41 @@ fun StatusChip(
     minWidth: Dp? = null
 ) {
     val container = when (emphasis) {
-        ChipEmphasis.NONE -> MaterialTheme.colorScheme.surfaceContainerHighest
-        ChipEmphasis.SOFT -> MaterialTheme.colorScheme.secondaryContainer
-        ChipEmphasis.WARN -> MaterialTheme.colorScheme.errorContainer
-        ChipEmphasis.SYSTEM -> ChipRedSurface
-        ChipEmphasis.USER -> ChipGreenSurface
-        ChipEmphasis.HIDDEN -> ChipBrownSurface
+        ChipEmphasis.NONE -> Color(0xCC17283F)
+        ChipEmphasis.SOFT -> Color(0xFF173563)
+        ChipEmphasis.WARN -> Color(0xFF431827)
+        ChipEmphasis.SYSTEM -> Color(0xFF3C2030)
+        ChipEmphasis.USER -> Color(0xFF163D2A)
+        ChipEmphasis.HIDDEN -> Color(0xFF3A2C1B)
     }
-    // The page the chip sits on decides the label, not the system setting: the app's own
-    // night mode can differ from it. A light page makes the translucent tint pale, so the
-    // near-white label disappears into it and the dark shade of the same hue is used instead.
-    val lightTheme = MaterialTheme.colorScheme.surface.luminance() > 0.5f
     val content = when (emphasis) {
-        ChipEmphasis.NONE -> MaterialTheme.colorScheme.onSurfaceVariant
-        ChipEmphasis.SOFT -> MaterialTheme.colorScheme.onSecondaryContainer
-        ChipEmphasis.WARN -> MaterialTheme.colorScheme.onErrorContainer
-        ChipEmphasis.SYSTEM -> if (lightTheme) ChipRedLabelLight else ChipRedLabel
-        ChipEmphasis.USER -> if (lightTheme) ChipGreenLabelLight else ChipGreenLabel
-        ChipEmphasis.HIDDEN -> if (lightTheme) ChipBrownLabelLight else ChipBrownLabel
+        ChipEmphasis.NONE -> Kitsu.TextSecondary
+        ChipEmphasis.SOFT -> Color(0xFFD9E9FF)
+        ChipEmphasis.WARN -> Color(0xFFFFD9DE)
+        ChipEmphasis.SYSTEM -> Color(0xFFFFD9E2)
+        ChipEmphasis.USER -> Color(0xFFDFF4E7)
+        ChipEmphasis.HIDDEN -> Color(0xFFF3E2C8)
     }
+    val rim = when (emphasis) {
+        ChipEmphasis.USER -> Color(0x99407A58)
+        ChipEmphasis.SOFT -> Color(0x88558BD6)
+        ChipEmphasis.WARN, ChipEmphasis.SYSTEM -> Color(0x887A4254)
+        ChipEmphasis.HIDDEN -> Color(0x887D633E)
+        ChipEmphasis.NONE -> Color(0x666F8FC0)
+    }
+    val chipShape = CircleShape
     Text(
         text = text,
         style = MaterialTheme.typography.labelSmall,
         maxLines = 1,
-        // Centred in the width the chip was given rather than left where its own text ends, which
-        // is the other half of making a column of them line up.
         textAlign = TextAlign.Center,
         color = content,
         modifier = modifier
             .then(if (minWidth != null) Modifier.widthIn(min = minWidth) else Modifier)
-            .clip(MaterialTheme.shapes.small)
+            .clip(chipShape)
             .background(container)
-            .padding(horizontal = ChipPadding, vertical = 3.dp)
+            .border(1.dp, rim, chipShape)
+            .padding(horizontal = 11.dp, vertical = 4.dp)
     )
 }
 
@@ -347,10 +369,11 @@ fun ProcessCountChip(
 ) {
     Box(
         modifier = modifier
-            .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .clip(CircleShape)
+            .background(Color(0xFF173563))
+            .border(1.dp, Color(0x88558BD6), CircleShape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 3.dp)
+            .padding(horizontal = 9.dp, vertical = 4.dp)
     ) {
         Text(
             text = if (expanded) stringResource(R.string.apps_processes_hide_short)
@@ -550,8 +573,15 @@ private fun AppIcon(drawable: android.graphics.drawable.Drawable?) {
         }
     }
     if (bitmap != null) {
-        Image(bitmap = bitmap!!, contentDescription = null, modifier = Modifier.size(40.dp))
+        Image(
+            bitmap = bitmap!!,
+            contentDescription = null,
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .border(1.dp, Color(0x44A9C8FF), RoundedCornerShape(13.dp))
+        )
     } else {
-        Spacer(modifier = Modifier.size(40.dp))
+        Spacer(modifier = Modifier.size(44.dp))
     }
 }

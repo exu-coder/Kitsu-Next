@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.pm.ApplicationInfo
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -174,6 +175,7 @@ fun DhizukuSuspendScreen(bottomPadding: Dp, onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = {
                 Text(
                     text = stringResource(R.string.dhizuku_suspend_picker_title),

@@ -2,6 +2,7 @@
 
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -288,6 +289,7 @@ fun AppDetailScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(label, maxLines = 1) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

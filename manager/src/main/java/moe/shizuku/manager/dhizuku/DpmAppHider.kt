@@ -8,7 +8,7 @@ import moe.shizuku.manager.utils.Diag
 import moe.shizuku.manager.utils.UserHandleCompat
 
 /**
- * Freezes and unfreezes apps through DevicePolicyManager when Shizuku-Next itself is the Device
+ * Freezes and unfreezes apps through DevicePolicyManager when Kitsu Next itself is the Device
  * Owner or Profile Owner. Device policy only accepts these calls from the app that owns the admin
  * component, so this must run in the manager and cannot run in the Shizuku server.
  *

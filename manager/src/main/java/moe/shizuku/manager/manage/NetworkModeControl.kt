@@ -19,7 +19,7 @@ import moe.shizuku.manager.utils.runShellCommand
  * (https://github.com/Dhangofa/NetToggle). This controller resolves the target SIM, keeps a
  * short optimistic state so the tile does not jump back while the modem catches up, and uses the
  * hidden telephony interface in [NetworkModeBinder] with a shell fallback on Android 12 and
- * newer. The implementation is independent Kotlin for Shizuku Next.
+ * newer. The implementation is independent Kotlin for Kitsu Next.
  */
 object NetworkModeControl {
 

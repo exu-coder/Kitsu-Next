@@ -69,7 +69,7 @@ object DhizukuMode {
         if (!isActive(context)) {
             throw SecurityException(
                 if (OwnerActivation.isOwner(context)) "Dhizuku is off"
-                else "Shizuku-Next is not the Device Owner"
+                else "Kitsu Next is not the Device Owner"
             )
         }
         if (!isGranted(context, uid)) {

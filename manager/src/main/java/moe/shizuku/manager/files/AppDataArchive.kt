@@ -39,7 +39,7 @@ import org.json.JSONObject
  */
 object AppDataArchive {
 
-    private const val FORMAT = "shizuku-next-app-data"
+    private const val FORMAT = "kitsu-next-app-data"
     private const val VERSION = 1
 
     private const val MANIFEST = "manifest.json"
@@ -79,7 +79,7 @@ object AppDataArchive {
     /** A name that says whose data it is and when it was taken. */
     fun fileName(packageName: String): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        return "shizuku-next-$packageName-data-$stamp.zip"
+        return "kitsu-next-$packageName-data-$stamp.zip"
     }
 
     /** The sections this app has right now. Empty when Shizuku is not available. */
@@ -223,7 +223,7 @@ object AppDataArchive {
             if (cancelled()) return@withContext Outcome.Cancelled
 
             val manifest = readManifest(staging)
-                ?: return@withContext Outcome.Failed("that file is not a Shizuku app data archive")
+                ?: return@withContext Outcome.Failed("that file is not a Kitsu app data archive")
             if (manifest.packageName != packageName) {
                 return@withContext Outcome.Failed("that archive belongs to ${manifest.packageName}")
             }

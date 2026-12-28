@@ -9,6 +9,14 @@ import android.content.SharedPreferences
 import android.os.Build
 import java.io.File
 import moe.shizuku.manager.ui.component.PillButton
+import moe.shizuku.manager.ui.component.FeaturePlateIcon
+import moe.shizuku.manager.ui.component.GlassPillButton
+import moe.shizuku.manager.ui.component.PillTone
+import moe.shizuku.manager.ui.theme.Kitsu
+import moe.shizuku.manager.ui.theme.KitsuCardShape
+import moe.shizuku.manager.ui.theme.KitsuPageHeader
+import moe.shizuku.manager.ui.theme.kitsuGlass
+import moe.shizuku.manager.ui.component.SegmentedCard
 import moe.shizuku.manager.ui.component.ScrollToTopButton
 import moe.shizuku.manager.ui.component.PillButtonQuiet
 import moe.shizuku.manager.BuildConfig
@@ -48,6 +56,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Coffee
@@ -97,6 +112,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -537,10 +554,7 @@ fun HomeScreen(bottomPadding: Dp) {
         }.getOrNull()    }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text(stringResource(R.string.app_name)) },
-            windowInsets = watchTopAppBarInsets(),
-        )
+        KitsuPageHeader(title = stringResource(R.string.app_name))
 
         Box(
             modifier = Modifier
@@ -834,18 +848,90 @@ fun HomeScreen(bottomPadding: Dp) {
             }
 
             item {
-                // Fold the alternatives into the status card. Restart owns a running server,
-                // so choosing a one-time method is only useful while stopped.
                 val canChoose = !running && !starting
-                Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
-                    val toggle = Modifier.clickable(enabled = canChoose) { otherMethodsOpen = !otherMethodsOpen }
-                    Box(toggle) {
-                        StatusSummaryCard(running, canChoose, otherMethodsOpen, nextMethod,
-                            (startStatus as? StartStatus.Starting)?.method)
+                Box(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    StatusSummaryCard(
+                        running = running,
+                        canChoose = canChoose,
+                        nextMethod = nextMethod,
+                        pendingMethod = (startStatus as? StartStatus.Starting)?.method,
+                        uid = uid,
+                        defaultMethodRes = startMethodLabelRes(defaultMethod)
+                    )
+                }
+            }
+
+            item {
+                // The actions sit outside the status card and stay on screen in the
+                // same place, so the buttons don't move around as the state changes.
+                ServerActionButtons(
+                    running = running,
+                    starting = starting,
+                    pairing = needsPairing,
+                    startOnBoot = startOnBoot,
+                    onBoot = {
+                        if (!startOnBoot && needsBatteryPrompt(context)) batteryPrompt = true
+                        else ShizukuSettings.setStartOnBoot(context, !startOnBoot)
+                    },
+                    // Waits for wireless debugging before it opens the pairing, so a first
+                    // attempt does not ask the manual/automatic question twice.
+                    onPair = { pairWireless() },
+                    // One-time choices expire on dispatch. Otherwise use the configured
+                    // default, never the last method that happened to work.
+                    onStart = { request(HomeAction.START) },
+                    // One tap, no confirmation: stopping is a normal action and the
+                    // dialog only slowed it down. The shared stop also cancels a start that
+                    // is still queued, which a bare Shizuku.exit() cannot reach.
+                    onStop = { stopShizuku(context) },
+                    // A bounce: forceStart replaces the running server instead of
+                    // being ignored as "already running".
+                    onRestart = { request(HomeAction.RESTART, defaultMethod) }
+                )
+            }
+            item {
+                val canChoose = !running && !starting
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SegmentedCard(
+                        modifier = Modifier
+                            .then(
+                                if (canChoose) {
+                                    Modifier.clickable { otherMethodsOpen = !otherMethodsOpen }
+                                } else Modifier
+                            )
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            FeaturePlateIcon(Icons.Rounded.MoreHoriz)
+                            Text(
+                                text = stringResource(R.string.home_other_methods),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Kitsu.TextPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            val turn by animateFloatAsState(if (otherMethodsOpen) 180f else 0f, label = "otherMethodsChevron")
+                            Icon(
+                                Icons.Rounded.ExpandMore,
+                                contentDescription = stringResource(R.string.home_choose_start_method),
+                                tint = Kitsu.TextPrimary,
+                                modifier = Modifier.rotate(turn)
+                            )
+                        }
                     }
                     if (canChoose && otherMethodsOpen) {
-                        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                            Column(Modifier.padding(8.dp)) {
+                        Surface(shape = KitsuCardShape, color = Color.Transparent) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .kitsuGlass(KitsuCardShape)
+                                    .padding(8.dp)
+                            ) {
                                 val methods = listOfNotNull(
                                     if (wirelessSupported) StartMethod.WIRELESS to Icons.Rounded.Wifi else null,
                                     StartMethod.USB to Icons.Rounded.Usb,
@@ -853,23 +939,18 @@ fun HomeScreen(bottomPadding: Dp) {
                                     StartMethod.SYSTEM to Icons.Rounded.AdminPanelSettings
                                 )
                                 for ((method, icon) in methods) {
-                                    // Root always names the method, even after a root start. The hash
-                                    // matches the shell prompt. Restart has its own button below.
                                     val selected = startMethod == method
                                     ChoiceRow(
                                         selected, stringResource(startMethodLabelRes(method, full = true)),
                                         onClick = { nextMethod = method.takeUnless { it == defaultMethod } },
                                         leading = { Icon(icon, null) },
                                         supporting = if (!selected) null else when (method) {
-                                            // A USB start needs the classic port. On Android 11+ wireless
-                                            // is another way in. Older devices need the computer command.
                                             StartMethod.USB -> stringResource(when {
                                                 EnvironmentUtils.getAdbTcpPort() > 0 -> R.string.home_usb_adb_summary
                                                 !wirelessSupported -> R.string.home_usb_adb_needs_computer
                                                 !EnvironmentUtils.isWifiConnected() -> R.string.home_usb_adb_needs_network
                                                 else -> R.string.home_usb_adb_summary
                                             }).stripHtmlTags()
-                                            // adbd root only counts if the user allows the ADB fallback.
                                             StartMethod.ROOT -> if (rooted == false && !(adbRootSupported && StartMethodGuard.allowsAdbFallback()))
                                                 stringResource(R.string.home_root_not_detected) else null
                                             StartMethod.SYSTEM -> stringResource(R.string.home_system_summary)
@@ -904,45 +985,12 @@ fun HomeScreen(bottomPadding: Dp) {
                                         }
                                     }
                                 }
-                                // The computer command lives in a copyable dialog. It is not a
-                                // method the phone can execute on its own or save as the default.
                                 ChoiceRow(false, stringResource(R.string.home_start_via_adb_command),
                                     onClick = { showAdbCommand = true }, leading = { Icon(Icons.Rounded.Computer, null) })
                             }
                         }
                     }
-                    Box(toggle) {
-                        StatusFactsCard(running, uid, startMethodLabelRes(defaultMethod))
-                    }
                 }
-            }
-
-            item {
-                // The actions sit outside the status card and stay on screen in the
-                // same place, so the buttons don't move around as the state changes.
-                ServerActionButtons(
-                    running = running,
-                    starting = starting,
-                    pairing = needsPairing,
-                    startOnBoot = startOnBoot,
-                    onBoot = {
-                        if (!startOnBoot && needsBatteryPrompt(context)) batteryPrompt = true
-                        else ShizukuSettings.setStartOnBoot(context, !startOnBoot)
-                    },
-                    // Waits for wireless debugging before it opens the pairing, so a first
-                    // attempt does not ask the manual/automatic question twice.
-                    onPair = { pairWireless() },
-                    // One-time choices expire on dispatch. Otherwise use the configured
-                    // default, never the last method that happened to work.
-                    onStart = { request(HomeAction.START) },
-                    // One tap, no confirmation: stopping is a normal action and the
-                    // dialog only slowed it down. The shared stop also cancels a start that
-                    // is still queued, which a bare Shizuku.exit() cannot reach.
-                    onStop = { stopShizuku(context) },
-                    // A bounce: forceStart replaces the running server instead of
-                    // being ignored as "already running".
-                    onRestart = { request(HomeAction.RESTART, defaultMethod) }
-                )
             }
             item {
                 // The three debugging switches, under the server's own, because they are what
@@ -973,42 +1021,56 @@ fun HomeScreen(bottomPadding: Dp) {
                     // same way in both apps.
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Settings) },
                             headlineContent = { Text(stringResource(R.string.home_device_manager_version)) },
                             supportingContent = { Text(BuildConfig.VERSION_NAME) }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Android) },
                             headlineContent = { Text(stringResource(R.string.home_device_android_version)) },
                             supportingContent = { Text(androidVersion()) }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Memory) },
                             headlineContent = { Text(stringResource(R.string.home_device_kernel_version)) },
                             supportingContent = { Text(kernelVersion()) }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Smartphone) },
                             headlineContent = { Text(stringResource(R.string.home_device_model)) },
                             supportingContent = { Text(deviceModel()) }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Fingerprint) },
                             headlineContent = { Text(stringResource(R.string.home_device_fingerprint)) },
                             supportingContent = { Text(Build.FINGERPRINT ?: "-") }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.Security) },
                             headlineContent = { Text(stringResource(R.string.home_device_selinux)) },
                             supportingContent = { Text(selinuxRes?.let { stringResource(it) } ?: "-") }
                         )
                     }
                     item {
                         SegmentedListItem(
+                            centerSlots = true,
+                            leadingContent = { FeaturePlateIcon(Icons.Rounded.VerifiedUser) },
                             headlineContent = { Text(stringResource(R.string.home_device_seccomp)) },
                             supportingContent = { Text(seccompRes?.let { stringResource(it) } ?: "-") }
                         )
@@ -1121,70 +1183,96 @@ fun HomeScreen(bottomPadding: Dp) {
  */
 @Composable
 private fun StatusSummaryCard(
-    running: Boolean, canChoose: Boolean, expanded: Boolean, nextMethod: Int?, pendingMethod: Int?
+    running: Boolean,
+    canChoose: Boolean,
+    nextMethod: Int?,
+    pendingMethod: Int?,
+    uid: Int,
+    @StringRes defaultMethodRes: Int
 ) {
-    // A Root probe can still be waiting while the saved launch method belongs to an older run.
+    val context = LocalContext.current
     val activeMethod = pendingMethod ?: ShizukuSettings.getRunningStartMethod()
-    // "Stopped" is a normal state, not an error a red container made the primary action
-    // clash. Use a neutral surface instead.
-    val containerColor = if (running) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainerHigh
-    }
-    val contentColor = if (running) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-    val shape = MaterialTheme.shapes.large
-    val outlined = LocalAmoledTheme.current && !running
+
+    val facts = listOf(
+        StatusFactEntry(
+            label = R.string.home_status_started_with,
+            value = if (running) startedWithLabel(context, uid)
+            else stringResource(R.string.status_value_none)
+        ),
+        StatusFactEntry(
+            label = R.string.home_status_started_default,
+            value = stringResource(defaultMethodRes)
+        ),
+        StatusFactEntry(
+            label = R.string.home_status_transport_label,
+            value = if (running) transportLabel(context, uid)
+            else stringResource(R.string.status_value_none)
+        ),
+        StatusFactEntry(
+            label = R.string.uid_label,
+            value = if (uid < 0) stringResource(R.string.status_value_none) else uid.toString(),
+            detail = if (uid < 0) null else uidName(context, uid)
+        )
+    )
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .then(
-                if (outlined) {
-                    Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-                } else {
-                    Modifier
-                }
-            ),
-        color = containerColor,
-        contentColor = contentColor,
-        shape = shape
+            .kitsuGlass(KitsuCardShape),
+        color = Color.Transparent,
+        contentColor = Kitsu.TextPrimary,
+        shape = KitsuCardShape
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Same tint as the old status icon: the badge is that colour at low alpha,
-            // so the glyph keeps its contrast instead of becoming a second colour role.
-            // AMOLED paints every surface black, so the ring is what keeps the badge
-            // from disappearing into the stopped card.
-            Surface(
-                modifier = Modifier.size(58.dp),
-                shape = CircleShape,
-                color = contentColor.copy(alpha = 0.12f),
-                contentColor = contentColor,
-                border = if (LocalAmoledTheme.current) {
-                    BorderStroke(1.dp, contentColor.copy(alpha = 0.45f))
-                } else {
-                    null
-                }
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        if (running) Icons.Rounded.Check else Icons.Rounded.Stop,
-                        contentDescription = null,
-                        modifier = Modifier.size(30.dp)
+            // The status badge: glowing blue check when alive, quiet rose stop when not.
+            Box(
+                modifier = Modifier
+                    .size(62.dp)
+                    .shadow(
+                        elevation = 14.dp,
+                        shape = CircleShape,
+                        clip = false,
+                        ambientColor = (if (running) Kitsu.BlueGlow else Color(0xFFC56B7E)).copy(alpha = 0.6f),
+                        spotColor = (if (running) Kitsu.BlueGlow else Color(0xFFC56B7E)).copy(alpha = 0.6f)
                     )
-                }
+                    .clip(CircleShape)
+                    .background(
+                        Brush.verticalGradient(
+                            if (running) listOf(
+                                Color(0xFF67B4FF),
+                                Color(0xFF2A78FF),
+                                Color(0xFF0B43DB)
+                            ) else listOf(
+                                Color(0xFF4B2230),
+                                Color(0xFF2C121C),
+                                Color(0xFF160A10)
+                            )
+                        )
+                    )
+                    .border(
+                        width = 1.5.dp,
+                        brush = Brush.verticalGradient(
+                            if (running) listOf(Color(0xE6D4E8FF), Color(0x6668A4FF))
+                            else listOf(Color(0xDDFFC3CF), Color(0x556E3848))
+                        ),
+                        shape = CircleShape
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    if (running) Icons.Rounded.Check else Icons.Rounded.Stop,
+                    contentDescription = null,
+                    tint = if (running) Color.White else Kitsu.RedText,
+                    modifier = Modifier.size(32.dp)
+                )
             }
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -1195,28 +1283,33 @@ private fun StatusSummaryCard(
                             else -> R.string.wadb_notification_title
                         }
                     ),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Medium,
+                    color = Kitsu.TextPrimary
                 )
-                Text(
-                    when {
-                        running -> stringResource(R.string.home_status_service_active)
-                        // A start with the experiment on can spend two minutes asking before it
-                        // either starts or gives up, and a card that only spins for that long
-                        // reads as stuck.
-                        !canChoose && activeMethod == StartMethod.WIRELESS_NO_NETWORK ->
-                            stringResource(R.string.home_wireless_adb_starting_without_wifi)
-                        !canChoose -> stringResource(startMethodLabelRes(activeMethod))
-                        nextMethod != null -> stringResource(R.string.home_next_start_method, stringResource(startMethodLabelRes(nextMethod)))
-                        else -> stringResource(R.string.home_status_service_stopped)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = contentColor.copy(alpha = 0.74f)
-                )
-            }
-            if (canChoose) {
-                val turn by animateFloatAsState(if (expanded) 180f else 0f, label = "otherMethodsChevron")
-                Icon(Icons.Rounded.ExpandMore, stringResource(R.string.home_choose_start_method), Modifier.rotate(turn))
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    facts.forEachIndexed { index, fact ->
+                        if (index > 0) {
+                            VerticalDivider(
+                                modifier = Modifier
+                                    .align(Alignment.CenterVertically)
+                                    .height(42.dp),
+                                thickness = 1.dp,
+                                color = Color(0x59A9C4FF)
+                            )
+                        }
+                        StatusFact(
+                            fact,
+                            Modifier
+                                .weight(1f)
+                                .padding(horizontal = 5.dp)
+                        )
+                    }
+                }
             }
         }
     }
@@ -1471,19 +1564,13 @@ private fun RowScope.SwitchButton(
         // screen is drawn in. Restart keeps its blue on purpose, because it is an action and not a
         // state, and a state that changes colour with the wallpaper would stop being recognisable.
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (on) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.surfaceContainerHighest,
-            contentColor = if (on) MaterialTheme.colorScheme.onPrimary
-            else MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = if (on) Color(0xFF2B78F5) else Color(0xCC111E35),
+            contentColor = if (on) Color.White else Kitsu.TextPrimary
         ),
-        // On the pure black theme that off container is black as well, so the button itself
-        // disappeared into the page and left three labels floating with nothing around them.
-        // The same hairline the other quiet buttons wear is what says where it is.
-        border = if (LocalAmoledTheme.current && !on) {
-            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-        } else {
-            null
-        }
+        border = BorderStroke(
+            1.dp,
+            if (on) Color(0x99C4E0FF) else Color(0x667FA9E8)
+        )
     ) {
         Row(
             // No fillMaxWidth here: the icon and label are centred as one group. Letting the
@@ -1557,84 +1644,53 @@ private fun ServerActionButtons(
     running: Boolean,
     starting: Boolean,
     pairing: Boolean,
-    startOnBoot: Boolean,
-    onBoot: () -> Unit,
+    @Suppress("UNUSED_PARAMETER") startOnBoot: Boolean,
+    @Suppress("UNUSED_PARAMETER") onBoot: () -> Unit,
     onStart: () -> Unit,
     onPair: () -> Unit,
     onStop: () -> Unit,
     onRestart: () -> Unit
 ) {
-    // The minimum keeps the row compact when the labels fit and lets a wrapped translation
-    // grow the button when it does not. The smaller horizontal padding leaves long words more
-    // width before they have to break.
-    val buttonPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Red: stopping is the destructive one, and the theme's error role stays red
-        // whatever the seed colour is. Keep it available during a start so a hung
-        // attempt can be called off without waiting for the server to appear.
-        val canStop = running || starting
-        Button(
-            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-            onClick = if (canStop) onStop else if (pairing) onPair else onStart,
-            shape = CircleShape,
-            contentPadding = buttonPadding,
-            colors = if (canStop) ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error,
-                contentColor = MaterialTheme.colorScheme.onError
-            ) else ButtonDefaults.buttonColors()
+        GlassPillButton(
+            onClick = if (pairing) onPair else onStart,
+            modifier = Modifier.weight(1f).heightIn(min = 54.dp),
+            enabled = !running && !starting,
+            tone = PillTone.Quiet
         ) {
-            if (starting) {
-                // Material's morphing loader stays legible at button size.
-                LoadingIndicator(modifier = Modifier.size(22.dp), color = MaterialTheme.colorScheme.onError)
-                Text(stringResource(R.string.action_stop))
-            } else if (running) {
-                ButtonIconLabel(Icons.Rounded.Stop, stringResource(R.string.action_stop))
-            } else if (pairing) {
-                // Nothing can start before the device trusts this app's key, so the one
-                // action the row can offer is the pairing.
-                ButtonIconLabel(
-                    icon = Icons.Rounded.Link,
-                    label = stringResource(R.string.action_pair)
-                )
+            if (pairing) {
+                ButtonIconLabel(icon = Icons.Rounded.Link, label = stringResource(R.string.action_pair))
             } else {
-                ButtonIconLabel(
-                    icon = Icons.Rounded.PlayArrow,
-                    label = stringResource(R.string.action_start)
-                )
+                ButtonIconLabel(icon = Icons.Rounded.PlayArrow, label = stringResource(R.string.action_start))
             }
         }
 
-        SwitchButton(
-            icon = Icons.Rounded.PowerSettingsNew,
-            label = stringResource(R.string.settings_start_on_boot),
-            on = startOnBoot,
-            onClick = onBoot
-        )
-
-        // Blue on purpose: Material 3 has no blue role and the palette is seeded from
-        // the wallpaper or the brand colour, so a role here would come out indigo or
-        // teal depending on the theme.
-        Button(
-            modifier = Modifier
-                .weight(1f)
-                .heightIn(min = 56.dp),
-            enabled = running,
-            onClick = onRestart,
-            shape = CircleShape,
-            contentPadding = buttonPadding,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = RestartBlue,
-                contentColor = Color.White
-            )
+        GlassPillButton(
+            onClick = onStop,
+            modifier = Modifier.weight(1f).heightIn(min = 54.dp),
+            enabled = running || starting,
+            tone = PillTone.Danger
         ) {
-            ButtonIconLabel(
-                icon = Icons.Rounded.Refresh,
-                label = stringResource(R.string.action_restart)
-            )
+            if (starting) {
+                LoadingIndicator(modifier = Modifier.size(22.dp), color = Kitsu.RedText)
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.action_stop))
+            } else {
+                ButtonIconLabel(icon = Icons.Rounded.Stop, label = stringResource(R.string.action_stop))
+            }
+        }
+
+        GlassPillButton(
+            onClick = onRestart,
+            modifier = Modifier.weight(1f).heightIn(min = 54.dp),
+            enabled = running,
+            tone = PillTone.Blue
+        ) {
+            ButtonIconLabel(icon = Icons.Rounded.Refresh, label = stringResource(R.string.action_restart))
         }
     }
 }

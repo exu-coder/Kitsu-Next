@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.component
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -22,13 +24,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import moe.shizuku.manager.R
+import moe.shizuku.manager.ui.theme.Kitsu
+import moe.shizuku.manager.ui.theme.KitsuCardShape
 import moe.shizuku.manager.ui.theme.LocalAmoledTheme
+import moe.shizuku.manager.ui.theme.kitsuGlass
 
 /**
  * A Material 3 list rendered as a single rounded container with dividers between
@@ -42,24 +48,13 @@ fun SegmentedColumn(
     // On the pure black theme the card and the page are the same colour, so the card
     // shape disappears and the grouping is lost. A hairline outline in the same tone
     // as the row dividers brings it back without lighting the page up.
-    val outlined = LocalAmoledTheme.current
-
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .then(
-                if (outlined) {
-                    Modifier.border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant,
-                        shape = MaterialTheme.shapes.large
-                    )
-                } else {
-                    Modifier
-                }
-            ),
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+            .kitsuGlass(KitsuCardShape),
+        shape = KitsuCardShape,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         val scope = SegmentedColumnScope()
         Column { scope.content() }
@@ -82,19 +77,17 @@ fun SegmentedCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .kitsuGlass(KitsuCardShape)
             .then(
-                if (LocalAmoledTheme.current) {
-                    Modifier.border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant,
-                        shape = MaterialTheme.shapes.large
-                    )
-                } else {
+                if (color == MaterialTheme.colorScheme.surfaceContainerHigh || color == Color.Transparent) {
                     Modifier
+                } else {
+                    Modifier.background(color.copy(alpha = 0.55f))
                 }
             ),
-        shape = MaterialTheme.shapes.large,
-        color = color
+        shape = KitsuCardShape,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         content()
     }
@@ -106,7 +99,11 @@ class SegmentedColumnScope {
     @Composable
     fun item(content: @Composable () -> Unit) {
         if (count > 0) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 20.dp),
+                thickness = 1.dp,
+                color = Kitsu.Divider
+            )
         }
         count++
         content()
@@ -193,7 +190,11 @@ fun SegmentedListItem(
             leadingContent = leadingContent,
             trailingContent = resolvedTrailing,
             colors = androidx.compose.material3.ListItemDefaults.colors(
-                containerColor = androidx.compose.ui.graphics.Color.Transparent
+                containerColor = Color.Transparent,
+                headlineColor = MaterialTheme.colorScheme.onSurface,
+                supportingColor = Kitsu.TextSecondary,
+                leadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                trailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant
             )
         )
         return
@@ -202,8 +203,8 @@ fun SegmentedListItem(
     Row(
         modifier = clickable
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 56.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .defaultMinSize(minHeight = 64.dp)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (leadingContent != null) {
@@ -212,19 +213,20 @@ fun SegmentedListItem(
         }
         Column(modifier = Modifier.weight(1f)) {
             CompositionLocalProvider(
-                LocalTextStyle provides MaterialTheme.typography.bodyLarge,
-                LocalContentColor provides MaterialTheme.colorScheme.onSurface
+                LocalTextStyle provides MaterialTheme.typography.titleMedium,
+                LocalContentColor provides Kitsu.TextPrimary
             ) { headlineContent() }
 
             if (supportingContent != null) {
+                Spacer(modifier = Modifier.height(3.dp))
                 CompositionLocalProvider(
                     LocalTextStyle provides MaterialTheme.typography.bodyMedium,
-                    LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
+                    LocalContentColor provides Kitsu.TextSecondary
                 ) { supportingContent() }
             }
         }
         if (resolvedTrailing != null) {
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(14.dp))
             resolvedTrailing()
         }
     }

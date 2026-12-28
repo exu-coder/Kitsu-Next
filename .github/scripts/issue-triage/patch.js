@@ -11,7 +11,7 @@ const MAX_FIND_CHARS = 20000;
 const MAX_REPLACE_CHARS = 40000;
 const MAX_SUMMARY_CHARS = 400;
 
-const PATCH_SYSTEM_PROMPT = `You fix bugs and implement small feature requests in Shizuku Next, an Android app written in Kotlin.
+const PATCH_SYSTEM_PROMPT = `You fix bugs and implement small feature requests in Kitsu Next, an Android app written in Kotlin.
 The user message is a JSON object with a report and the contents of the source files that a
 keyword search ranked highest. Those files are a starting point, not the whole repository.
 

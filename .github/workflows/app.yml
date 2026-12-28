@@ -123,10 +123,10 @@ jobs:
           VERSION=""
           for KIND in debug release; do
             FILE=$(ls manager/build/outputs/apk/$KIND/*.apk)
-            BUILD=$(echo "$(basename "$FILE")" | sed -E 's/^shizuku-(.*)-(debug|release)\.apk/\1/')
+            BUILD=$(echo "$(basename "$FILE")" | sed -E 's/^Kitsu-Next-(.*)-(debug|release)\.apk/\1/')
             [ -z "$VERSION" ] && VERSION="$BUILD"
 
-            NAME="shizuku-$VERSION"
+            NAME="Kitsu-Next-$VERSION"
             [ "$KIND" = "debug" ] && NAME="$NAME-debug"
             NAME="$NAME.apk"
 
@@ -165,6 +165,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
 
     steps:
       - name: Checkout
@@ -316,7 +318,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v7
         with:
-          pattern: 'shizuku-*'
+          pattern: 'Kitsu-Next-*'
           path: files
           merge-multiple: true
 
@@ -324,6 +326,7 @@ jobs:
       # public scan. The debug APK is too large for the public API's upload limit.
       - name: Scan Release APK with VirusTotal
         id: virustotal
+        if: ${{ env.VIRUSTOTAL_API_KEY != '' }}
         env:
           VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
         run: |
@@ -335,17 +338,17 @@ jobs:
           bash .github/scripts/virustotal-scan.sh "$APK"
 
       # A stable asset for links such as
-      # https://github.com/rushiranpise/Shizuku-Next/releases/latest/download/shizuku-next.apk
+      # https://github.com/exu-coder/Kitsu-Next/releases/latest/download/Kitsu-Next.apk
       # The release APK is universal, so the same file works on arm64 phones.
       - name: Add Latest APK
         run: |
           APK=$(find files -maxdepth 1 -type f -name '*.apk' \
-            ! -name '*-debug.apk' ! -name 'shizuku-next.apk' -print -quit)
+            ! -name '*-debug.apk' ! -name 'Kitsu-Next.apk' -print -quit)
           if [ -z "$APK" ]; then
             echo "::error::Release APK was not downloaded"
             exit 1
           fi
-          cp "$APK" files/shizuku-next.apk
+          cp "$APK" files/Kitsu-Next.apk
 
       - name: Create Draft Release
         env:

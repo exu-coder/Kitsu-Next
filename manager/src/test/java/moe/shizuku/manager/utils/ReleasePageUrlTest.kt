@@ -8,7 +8,7 @@ class ReleasePageUrlTest {
 
     @Test
     fun `the release page is the html url GitHub reports`() {
-        val page = "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next"
+        val page = "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next"
         assertEquals(page, releasePageUrlFrom(page))
     }
 
@@ -23,15 +23,15 @@ class ReleasePageUrlTest {
     fun `only an https page is followed`() {
         assertEquals(
             UpdateHelper.LATEST_RELEASE_URL,
-            releasePageUrlFrom("http://github.com/rushiranpise/Shizuku-Next/releases/latest")
+            releasePageUrlFrom("http://github.com/exu-coder/Kitsu-Next/releases/latest")
         )
         assertEquals(
             UpdateHelper.LATEST_RELEASE_URL,
             releasePageUrlFrom("javascript:alert(1)")
         )
         assertEquals(
-            "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next",
-            releasePageUrlFrom("  https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next  ")
+            "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next",
+            releasePageUrlFrom("  https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next  ")
         )
     }
 }

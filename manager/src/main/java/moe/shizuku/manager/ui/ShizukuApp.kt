@@ -48,11 +48,13 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AdminPanelSettings
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material.icons.outlined.Science
@@ -104,6 +106,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -163,6 +166,7 @@ import moe.shizuku.manager.ui.screen.ModulesScreen
 import moe.shizuku.manager.ui.screen.StealthScreen
 import moe.shizuku.manager.ui.screen.TerminalScreen
 import moe.shizuku.manager.ui.screen.WifiPasswordsScreen
+import moe.shizuku.manager.ui.theme.Kitsu
 import moe.shizuku.manager.ui.theme.LocalAmoledTheme
 import moe.shizuku.manager.ui.theme.LocalTelevision
 import moe.shizuku.manager.ui.theme.LocalWatch
@@ -298,7 +302,7 @@ private val tabs = listOf(
     Tab(R.string.tab_home, Icons.Filled.Home, Icons.Outlined.Home),
     // The two icons their own app uses for these two screens: the panel for what an app is
     // allowed to do, the stacked layers for the modules that add to it.
-    Tab(R.string.tab_apps, Icons.Filled.AdminPanelSettings, Icons.Outlined.AdminPanelSettings),
+    Tab(R.string.tab_apps, Icons.Filled.GridView, Icons.Outlined.GridView),
     Tab(R.string.tab_modules, Icons.Filled.Layers, Icons.Outlined.Layers),
     // Labs holds the things that are gone to rather than lived in: the app-ops list and the
     // shell to begin with, and whatever else turns out to belong there. Each was a tab of its
@@ -330,7 +334,7 @@ fun ShizukuApp(
         // Text becomes unreadable in dark themes.
         Surface(
             modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background
+            color = Color.Transparent
         ) {
             TelevisionFocusOutline {
             // Apply the status bar inset exactly once for every screen: the app
@@ -954,14 +958,14 @@ private fun PhoneTabBar(
     onSelect: (Int) -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
-    val expandedHeight = FloatingToolbarDefaults.ContainerSize
+    val expandedHeight = 68.dp
     val height by animateDpAsState(
         targetValue = if (compact) 52.dp else expandedHeight,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "tabBarHeight"
     )
     val horizontalPadding by animateDpAsState(
-        targetValue = if (compact) 4.dp else 8.dp,
+        targetValue = if (compact) 5.dp else 10.dp,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "tabBarPadding"
     )
@@ -973,15 +977,14 @@ private fun PhoneTabBar(
     val tabSize = 48.dp
     val width = tabSize * tabs.size + tabSpacing * (tabs.size - 1) + horizontalPadding * 2
     val tint = Brush.verticalGradient(
-        0f to lerp(colors.surfaceContainerHigh, colors.primary, 0.08f)
-            .copy(alpha = if (backdrop != null) 0.68f else 0.84f),
-        1f to colors.surfaceContainer.copy(alpha = if (backdrop != null) 0.78f else 0.92f)
+        0f to Color(0xCC152A47),
+        0.5f to Color(0xCC0B172B),
+        1f to Color(0xE0050B16)
     )
     val rim = Brush.verticalGradient(
-        0f to lerp(colors.surfaceBright, Color.White, 0.6f).copy(alpha = 0.72f),
-        // AMOLED loses the tonal elevation that separates the glass from the background, so keep
-        // the rim stronger there instead of letting the bar dissolve into black.
-        1f to colors.outlineVariant.copy(alpha = if (LocalAmoledTheme.current) 0.9f else 0.66f)
+        0f to Color(0xCCBFDCFF),
+        0.5f to Color(0x555A84C4),
+        1f to Color(0x8876A4E8)
     )
 
     LaunchedEffect(selectedTab) {
@@ -1002,18 +1005,24 @@ private fun PhoneTabBar(
     }
 
     val pillBrush = Brush.verticalGradient(
-        0f to colors.secondaryContainer,
-        1f to lerp(colors.secondaryContainer, colors.secondary, 0.12f)
+        0f to Color(0xFF5BA9FF),
+        0.5f to Color(0xFF2A78FF),
+        1f to Color(0xFF0B43DB)
     )
     Row(
         modifier = Modifier
             .width(width)
             .height(height)
-            .shadow(4.dp, CircleShape, clip = false)
+            .shadow(18.dp, CircleShape, clip = false, ambientColor = Kitsu.BlueGlow.copy(alpha = 0.35f), spotColor = Kitsu.BlueGlow.copy(alpha = 0.5f))
             .clip(CircleShape)
-            .then(backdrop?.sample(colors.background) ?: Modifier)
-            .background(tint)
-            .border(1.dp, rim, CircleShape)
+            .background(
+                Brush.verticalGradient(
+                    0f to Color(0xCC1B3254),
+                    0.55f to Color(0xCC0B172B),
+                    1f to Color(0xE0050B16)
+                )
+            )
+            .border(1.2.dp, rim, CircleShape)
             .padding(horizontal = horizontalPadding)
             // Draw inside the horizontal padding so the pill shares the tabs' content bounds
             // as their spacing changes or their order is mirrored.
@@ -1025,11 +1034,26 @@ private fun PhoneTabBar(
                 val left = (pillWidth + gap) *
                     if (layoutDirection == LayoutDirection.Ltr) position else tabs.lastIndex - position
                 if (pillWidth > 0f && pillHeight > 0f) {
+                    val top = (size.height - pillHeight) / 2f
+                    // Outer glow halo
+                    drawRoundRect(
+                        color = Color(0x552F7DFF),
+                        topLeft = Offset(left - 5.dp.toPx(), top - 5.dp.toPx()),
+                        size = Size(pillWidth + 10.dp.toPx(), pillHeight + 10.dp.toPx()),
+                        cornerRadius = CornerRadius((pillHeight + 10.dp.toPx()) / 2f)
+                    )
                     drawRoundRect(
                         brush = pillBrush,
-                        topLeft = Offset(left, (size.height - pillHeight) / 2f),
+                        topLeft = Offset(left, top),
                         size = Size(pillWidth, pillHeight),
                         cornerRadius = CornerRadius(pillHeight / 2f)
+                    )
+                    drawRoundRect(
+                        color = Color(0x99D4E8FF),
+                        topLeft = Offset(left + 1.dp.toPx(), top + 1.dp.toPx()),
+                        size = Size(pillWidth - 2.dp.toPx(), pillHeight - 2.dp.toPx()),
+                        cornerRadius = CornerRadius(pillHeight / 2f),
+                        style = Stroke(width = 1.dp.toPx())
                     )
                 }
                 drawContent()
@@ -1045,7 +1069,7 @@ private fun PhoneTabBar(
             // The pill is still travelling when the checked state flips. Following the pill's
             // current nearest slot keeps its icon legible until the pill actually arrives.
             val iconColor by animateColorAsState(
-                targetValue = if (iconSelected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                targetValue = if (iconSelected) Color.White else Color(0xFFB6C5DB),
                 animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>(),
                 label = "tabIconColor"
             )
@@ -1078,7 +1102,10 @@ private fun PhoneTabBar(
                 BadgedBox(
                     badge = {
                         if (index == 1 && grantedCount > 0) {
-                            Badge(containerColor = colors.primaryContainer) {
+                            Badge(
+                                containerColor = if (iconSelected) Color(0xFFE9F3FF) else Color(0xFF2F7DFF),
+                                contentColor = if (iconSelected) Color(0xFF0B3B9A) else Color.White
+                            ) {
                                 Text(grantedCount.toString())
                             }
                         }

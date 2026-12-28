@@ -92,7 +92,7 @@ class ModuleCatalogTest {
     fun `the topics are the format's name and this app's, spelled the way GitHub matches`() {
         assertTrue(ModuleCatalog.MODULE_TOPICS.contains(ModuleCatalog.MODULE_TOPIC))
         assertTrue(ModuleCatalog.MODULE_TOPICS.contains("shizuku-modules"))
-        assertTrue(ModuleCatalog.MODULE_TOPICS.contains("shizuku-next-modules"))
+        assertTrue(ModuleCatalog.MODULE_TOPICS.contains("kitsu-next-modules"))
 
         // A topic is lower case with hyphens on GitHub: a name typed with a capital, or with a
         // space in it, finds nothing at all and would look like a list that had no modules.

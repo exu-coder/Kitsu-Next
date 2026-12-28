@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -231,6 +232,7 @@ fun DhizukuScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = { Text(stringResource(R.string.tools_dhizuku)) },
             windowInsets = watchTopAppBarInsets(),
             navigationIcon = {

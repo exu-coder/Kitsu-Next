@@ -183,7 +183,7 @@ def remote_slug() -> str:
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     ).stdout.strip()
     match = re.search(r"github\.com[:/](.+?)(?:\.git)?$", url)
-    return match.group(1) if match else "rushiranpise/Shizuku-Next"
+    return match.group(1) if match else "exu-coder/Kitsu-Next"
 
 
 def known_accounts() -> dict[str, tuple[str | None, str | None]]:

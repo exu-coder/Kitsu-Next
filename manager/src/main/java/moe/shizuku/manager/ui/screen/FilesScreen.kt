@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -289,6 +290,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         if (selecting) {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 // One line, and room for it: six action icons in this bar left the title about
                 // seventy points wide, which broke "1 selected" across three lines. They live in
                 // the overflow now and the count is the only thing up here.
@@ -388,6 +390,7 @@ fun FilesScreen(bottomPadding: Dp, onBack: () -> Unit) {
             )
         } else {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = { Text(stringResource(R.string.tab_files)) },
                 windowInsets = watchTopAppBarInsets(),
                 navigationIcon = {

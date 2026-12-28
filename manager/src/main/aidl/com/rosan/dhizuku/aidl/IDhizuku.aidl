@@ -7,7 +7,7 @@ import com.rosan.dhizuku.aidl.IDhizukuRemoteProcess;
 import com.rosan.dhizuku.aidl.IDhizukuUserServiceConnection;
 
 // Dhizuku v2 server protocol, from Dhizuku-API 0.3.0 (server API code 12).
-// Shizuku-Next implements every method so clients can use feature checks honestly.
+// Kitsu Next implements every method so clients can use feature checks honestly.
 interface IDhizuku {
     int getVersionCode() = 0;
 

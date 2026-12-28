@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
  * The tile shows a short mode tag ("4G", "5G", "P5G") so the shade says the mode even when the
  * label is cut short. The target SIM is in the tile subtitle rather than in the icon. The idea of
  * a text icon comes from NetToggle by Dhangofa (https://github.com/Dhangofa/NetToggle); this
- * drawing code is a separate implementation for Shizuku Next.
+ * drawing code is a separate implementation for Kitsu Next.
  */
 object NetworkModeTileIcon {
 

@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -335,6 +336,7 @@ fun CatalogScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+                colors = kitsuTopAppBarColors(),
             title = {
                 // The search the module screens have: the title itself becomes the field when the
                 // magnifier is pressed, rather than a field sitting in the list under it.

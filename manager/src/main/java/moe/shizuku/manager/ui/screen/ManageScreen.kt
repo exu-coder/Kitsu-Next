@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.util.Log
@@ -400,6 +401,7 @@ fun ManageScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = {
                 Text(
                     if (selecting) {

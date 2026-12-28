@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Process
@@ -125,6 +126,7 @@ fun LogScreen(bottomPadding: Dp, onBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+            colors = kitsuTopAppBarColors(),
             title = {
                 Column {
                     Text(stringResource(R.string.tab_log))
@@ -694,7 +696,7 @@ private fun AppPickerDialog(onDismiss: () -> Unit, onPick: (Logcat.Scope.App) ->
             val watchHeight = LocalConfiguration.current.screenHeightDp.dp
             Surface(
                 modifier = Modifier.fillMaxWidth().height(watchHeight),
-                color = MaterialTheme.colorScheme.background
+                color = Color.Transparent
             ) {
                 Column(
                     modifier = Modifier

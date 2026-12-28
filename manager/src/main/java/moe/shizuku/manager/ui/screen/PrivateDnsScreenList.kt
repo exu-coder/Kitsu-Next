@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,6 +54,7 @@ internal fun PrivateDnsTopBar(
 ) {
     var actionsMenu by remember { mutableStateOf(false) }
     TopAppBar(
+        colors = kitsuTopAppBarColors(),
         title = { Text(stringResource(R.string.tab_private_dns)) },
         windowInsets = watchTopAppBarInsets(),
         navigationIcon = {

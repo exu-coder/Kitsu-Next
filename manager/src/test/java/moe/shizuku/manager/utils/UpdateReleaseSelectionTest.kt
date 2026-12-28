@@ -18,7 +18,7 @@ class UpdateReleaseSelectionTest {
           {
             "tag_name": "v14.0.47-next",
             "prerelease": false,
-            "html_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next",
+            "html_url": "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next",
             "body": "release notes",
             "assets": [
               {
@@ -27,7 +27,7 @@ class UpdateReleaseSelectionTest {
                 "digest": "sha256:debug"
               },
               {
-                "name": "shizuku-next.apk",
+                "name": "kitsu-next.apk",
                 "browser_download_url": "https://example.test/next.apk",
                 "digest": "sha256:release"
               }
@@ -38,7 +38,7 @@ class UpdateReleaseSelectionTest {
             "prerelease": true,
             "assets": [
               {
-                "name": "shizuku-next.apk",
+                "name": "kitsu-next.apk",
                 "browser_download_url": "https://example.test/beta.apk",
                 "digest": "sha256:beta"
               }
@@ -50,7 +50,7 @@ class UpdateReleaseSelectionTest {
             "html_url": null,
             "assets": [
               {
-                "name": "shizuku-next.apk",
+                "name": "kitsu-next.apk",
                 "browser_download_url": "https://example.test/old.apk",
                 "digest": "sha256:old"
               }
@@ -63,12 +63,12 @@ class UpdateReleaseSelectionTest {
     fun `stable picks the highest non-prerelease and the non-debug apk`() {
         val release = chooseRelease(releases(payload), includePrereleases = false)
         assertEquals("14.0.47", release?.version?.toString())
-        assertEquals("shizuku-next.apk", release?.filename)
+        assertEquals("kitsu-next.apk", release?.filename)
         assertEquals("https://example.test/next.apk", release?.url)
         assertEquals("sha256:release", release?.digest)
         assertEquals("release notes", release?.notes)
         assertEquals(
-            "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next",
+            "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.47-next",
             release?.releasePageUrl
         )
     }
@@ -98,7 +98,7 @@ class UpdateReleaseSelectionTest {
               {
                 "tag_name": "v14.0.49-next",
                 "prerelease": false,
-                "html_url": "https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.49-next",
+                "html_url": "https://github.com/exu-coder/Kitsu-Next/releases/tag/v14.0.49-next",
                 "assets": []
               }
             ]

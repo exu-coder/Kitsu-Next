@@ -39,7 +39,7 @@ import java.util.Locale
  */
 object SettingsBackup {
 
-    private const val FORMAT = "shizuku-next-settings"
+    private const val FORMAT = "kitsu-next-settings"
     private const val VERSION = 1
 
     private const val KEY_FORMAT = "format"
@@ -163,7 +163,7 @@ object SettingsBackup {
     /** A name that says what the file is and when it was made. */
     fun fileName(): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        return "shizuku-next-settings-$stamp.json"
+        return "kitsu-next-settings-$stamp.json"
     }
 
     /** Writes the current settings to [uri], returning how many were written, or null on failure. */

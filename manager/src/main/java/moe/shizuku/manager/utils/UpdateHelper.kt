@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicLong
 internal fun updateInstallCommand(apkSize: Long, userId: Int): String =
     "pm install --user $userId -r -d -S $apkSize"
 
-private const val REPOSITORY = "rushiranpise/Shizuku-Next"
+private const val REPOSITORY = "exu-coder/Kitsu-Next"
 
 /**
  * The page for a release, falling back to the latest release when GitHub did not return one.

@@ -8,7 +8,7 @@ import java.util.Locale
  * The supported modes, their allowed-network masks and legacy preferred-network IDs are the
  * telephony values the NetToggle project by Dhangofa uses
  * (https://github.com/Dhangofa/NetToggle). The behavior of this feature is credited to that
- * project; this file is an independent Kotlin implementation for Shizuku Next.
+ * project; this file is an independent Kotlin implementation for Kitsu Next.
  */
 enum class NetworkMode(
     val binaryMask: String?,

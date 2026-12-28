@@ -1,5 +1,6 @@
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -150,6 +151,7 @@ fun ModuleRepoScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
+                colors = kitsuTopAppBarColors(),
             title = {
                 // Their search bar: the title itself becomes the field, rather than a field
                 // sitting in the list below it.

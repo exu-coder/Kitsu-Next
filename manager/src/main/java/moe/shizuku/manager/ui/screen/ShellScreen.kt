@@ -2,6 +2,7 @@
 
 package moe.shizuku.manager.ui.screen
 
+import moe.shizuku.manager.ui.theme.kitsuTopAppBarColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -545,6 +546,7 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
             // The search takes the bar rather than a row of its own: the title says nothing
             // while you are looking for a line, and the space is worth more to the query.
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = {
                     OutlinedTextField(
                         value = searchQuery,
@@ -600,6 +602,7 @@ fun ShellScreen(bottomPadding: Dp = 0.dp, onBack: (() -> Unit)? = null) {
             )
         } else {
             TopAppBar(
+                colors = kitsuTopAppBarColors(),
                 title = {
                     Column {
                         Text(

@@ -122,6 +122,9 @@ import moe.shizuku.manager.ui.Detail
 import moe.shizuku.manager.ui.televisionReturnFocus
 import moe.shizuku.manager.ui.component.ScrollToTopButton
 import moe.shizuku.manager.ui.component.SegmentedColumn
+import moe.shizuku.manager.ui.theme.GlassIconPlate
+import moe.shizuku.manager.ui.theme.Kitsu
+import moe.shizuku.manager.ui.theme.KitsuPageHeader
 import moe.shizuku.manager.ui.theme.DEFAULT_ACCENT_COLOR
 import moe.shizuku.manager.ui.theme.ThemeState
 import moe.shizuku.manager.ui.theme.LocalWatch
@@ -512,21 +515,10 @@ fun SettingsScreen(
     BackHandler(enabled = currentSection != null) { section = null }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = {
-                Text(
-                    if (currentSection == null) stringResource(R.string.tab_settings)
-                    else stringResource(currentSection.titleRes)
-                )
-            },
-            navigationIcon = {
-                if (currentSection != null) {
-                    IconButton(onClick = { section = null }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                    }
-                }
-            },
-            windowInsets = watchTopAppBarInsets(),
+        KitsuPageHeader(
+            title = if (currentSection == null) stringResource(R.string.tab_settings)
+            else stringResource(currentSection.titleRes),
+            onBack = if (currentSection != null) ({ section = null }) else null
         )
 
         Box(
@@ -2010,27 +2002,27 @@ private fun SettingsSectionHeader(
                     )
                 }
             )
-            .padding(start = 16.dp, top = 12.dp, end = 16.dp),
+            .padding(start = 20.dp, top = 14.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
             text = stringResource(titleRes),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.primary
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Normal,
+            color = Color(0xFFDDEBFF)
         )
         // How many people the wall is holding, beside the title, so the number is read rather than
         // counted off the faces.
         badge?.let {
             Surface(
                 shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceContainerHighest
+                color = Color(0xFF1A3666)
             ) {
                 Text(
                     text = it,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = Color(0xFFD9E9FF),
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                 )
             }
@@ -2074,12 +2066,7 @@ private fun HandlerSwitch(
  */
 @Composable
 private fun SettingsIcon(icon: ImageVector) {
-    Icon(
-        imageVector = icon,
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.size(24.dp)
-    )
+    GlassIconPlate(icon = icon, size = 48.dp, iconSize = 24.dp)
 }
 
 /**

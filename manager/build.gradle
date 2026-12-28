@@ -152,19 +152,19 @@ def collapseReleaseResourceNames = tasks.register("collapseReleaseResourceNames"
 }
 
 afterEvaluate {
-    tasks.getByName("optimizeReleaseResources").finalizedBy(collapseReleaseResourceNames)
-    tasks.getByName("preReleaseBuild").dependsOn(":shell:assembleRelease")
-    tasks.getByName("preDebugBuild").dependsOn(":shell:assembleDebug")
+    tasks.findByName("optimizeReleaseResources")?.finalizedBy(collapseReleaseResourceNames)
+    tasks.findByName("preReleaseBuild")?.dependsOn(":shell:assembleRelease")
+    tasks.findByName("preDebugBuild")?.dependsOn(":shell:assembleDebug")
 
     // The stub APK the stealth screen installs is assembled on device around this dex, so it has
     // to be in the assets before they are packaged - the same arrangement rish's dex uses.
-    tasks.getByName("preReleaseBuild").dependsOn(":stub:assembleRelease")
-    tasks.getByName("preDebugBuild").dependsOn(":stub:assembleDebug")
+    tasks.findByName("preReleaseBuild")?.dependsOn(":stub:assembleRelease")
+    tasks.findByName("preDebugBuild")?.dependsOn(":stub:assembleDebug")
 }
 
 android.applicationVariants.configureEach { variant ->
     variant.outputs.configureEach {
-        outputFileName = "shizuku-v${variant.versionName}-${variant.name}.apk"
+        outputFileName = "Kitsu-Next-v${variant.versionName}-${variant.name}.apk"
 
         variant.assembleProvider.get().doLast {
             def outDir = new File(rootDir, "out")

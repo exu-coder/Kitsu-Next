@@ -15,7 +15,7 @@ import rikka.shizuku.ShizukuRemoteProcess
 import rikka.shizuku.SystemServiceHelper
 
 /**
- * Makes Shizuku-Next the Device Owner or (limited mode) the Profile Owner of this user through
+ * Makes Kitsu Next the Device Owner or (limited mode) the Profile Owner of this user through
  * the running server, which is the ADB shell or root, so no PC is needed.
  *
  * Ported from ShizukuPlus. Android only refuses an owner while accounts are signed in once
@@ -189,7 +189,7 @@ object OwnerActivation {
     // is the useful part when it refuses).
     private fun runServerShell(command: String): Pair<Int, String> {
         try {
-            val proc = newShellProcess("$command 2>&1") ?: return -1 to "Shizuku is not running"
+            val proc = newShellProcess("$command 2>&1") ?: return -1 to "Kitsu is not running"
             val out = StringBuilder()
             val reader =
                 Thread {

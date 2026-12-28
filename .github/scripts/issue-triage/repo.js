@@ -177,7 +177,7 @@ function createRepo({ root }) {
     }
 
     const lines = [
-      'Repository: Shizuku Next, an Android app in Kotlin with some Java and XML.',
+      'Repository: Kitsu Next, an Android app in Kotlin with some Java and XML.',
       'The code field holds only the files a keyword search ranked highest. Use search, read and ls for the rest.',
       '',
       'Modules:',

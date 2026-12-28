@@ -148,7 +148,7 @@ object ModuleCatalog {
      * whichever implementation they wrote it against - a module for one of these is a module for
      * the others, and a list that knew only one of the names would not show the rest at all.
      */
-    val MODULE_TOPICS = listOf(MODULE_TOPIC, "shizuku-modules", "shizuku-next-modules")
+    val MODULE_TOPICS = listOf(MODULE_TOPIC, "shizuku-modules", "kitsu-next-modules")
 
     /**
      * The modules written for this format, most starred first.
@@ -528,7 +528,7 @@ object ModuleCatalog {
     /** What each repository turned out to hold, so a refresh does not ask the same question twice. */
     private val verified = ConcurrentHashMap<String, Boolean>()
 
-    private const val USER_AGENT = "Shizuku-Next"
+    private const val USER_AGENT = "Kitsu-Next"
 
     /**
      * What a failed call means to the person who made it.

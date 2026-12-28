@@ -1,4 +1,4 @@
-# Writing an ADB module for Shizuku-Next
+# Writing an ADB module for Kitsu Next
 
 An ADB module adds to Shizuku: a zip with a `module.prop` in it, whose scripts run through the
 Shizuku server with the environment the ADB module format defines, and whose optional WebUI is a page
@@ -270,7 +270,7 @@ one simply has no update check here.
 
 The modules screen's cloud icon finds modules the way the format's other implementations do: a
 GitHub search for the topic an author puts on their repository. Any of **`shevery-modules`**,
-**`shizuku-modules`** or **`shizuku-next-modules`** works - they are the same set of modules, tagged
+**`shizuku-modules`** or **`kitsu-next-modules`** works - they are the same set of modules, tagged
 for whichever implementation the author wrote against - and a repository carrying more than one of
 them is still listed once.
 

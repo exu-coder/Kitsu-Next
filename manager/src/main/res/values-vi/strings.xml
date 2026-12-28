@@ -755,7 +755,7 @@
     <string name="settings_show_scroll_to_top_summary">Hiện nút nổi đưa danh sách dài về đầu trang.</string>
     <string name="settings_secure_quick_tiles">Ô cài đặt nhanh an toàn</string>
     <string name="settings_secure_quick_tiles_summary">Chặn thay đổi ô cài đặt nhanh khi điện thoại đang khóa.</string>
-    <string name="settings_require_grant_authentication">Khoá shizuku</string>
+    <string name="settings_require_grant_authentication">Khoá Kitsu</string>
     <string name="settings_require_grant_authentication_summary">Yêu cầu sinh trắc học hoặc khóa màn hình trước khi cấp quyền truy cập ứng dụng cho Kitsu.</string>
     <string name="settings_watchdog">Trình giám sát</string>
     <string name="settings_watchdog_summary">Khởi động lại Kitsu tự động nếu gặp sự cố hoặc bị treo</string>

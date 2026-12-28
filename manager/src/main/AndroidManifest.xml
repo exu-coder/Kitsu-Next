@@ -405,7 +405,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="The user can configure the app to start the Shizuku API server automatically when the device boots.
+                android:value="The user can configure the app to start the Kitsu API server automatically when the device boots.
                     After a restart the device stays locked until the user types their PIN, which can take a minute or more,
                     and many apps that rely on the API service are waiting for it in the meantime.
                     This service makes the same start the background worker would make, but without the worker,
@@ -426,7 +426,7 @@
             tools:node="merge">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="The user can configure the app to start the Shizuku API server in the background.
+                android:value="The user can configure the app to start the Kitsu API server in the background.
                     User interaction may be required to authorize starting the server.
                     This requires the user to unlock their device if it is locked.
                     If the user does not unlock their device for several hours while connected to Wi-Fi,

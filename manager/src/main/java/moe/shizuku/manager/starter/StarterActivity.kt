@@ -469,7 +469,7 @@ class ViewModel(application: Application) : AndroidViewModel(application) {
             val clipboard =
                 appContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 ?: return@withContext false
-            clipboard.setPrimaryClip(ClipData.newPlainText("Shizuku", command))
+            clipboard.setPrimaryClip(ClipData.newPlainText("Kitsu", command))
             true
         }
 

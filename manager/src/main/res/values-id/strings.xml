@@ -544,7 +544,7 @@
     <string name="status_running_short">Berjalan</string>
     <string name="status_stopped_short">Berhenti</string>
     <string name="home_status_service_active">Layanan Kitsu aktif</string>
-    <string name="home_status_service_stopped">Layanan shizuku tidak berjalan</string>
+    <string name="home_status_service_stopped">Layanan Kitsu tidak berjalan</string>
     <string name="action_start">Mulai</string>
     <string name="tools_stealth">Mode samaran</string>
     <string name="tools_modules">Modul</string>

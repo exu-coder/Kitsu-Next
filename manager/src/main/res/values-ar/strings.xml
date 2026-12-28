@@ -81,7 +81,7 @@
     <!-- The TV form of dialog_adb_pairing_accessibility_permission. TV Settings has no menu in
          App info, so there is no "Allow restricted settings" to point at; ^1 is the app-ops
          command. -->
-    <string name="dialog_adb_pairing_accessibility_permission_tv">يمنع أندرويد هذا التبديل للتطبيقات المثبتة خارج متجر التطبيقات، وعلى التلفزيون، معلومات التطبيق ليس لديها خيار \"السماح بإعدادات مقيدة\" لإلغاء حظره. يحتاج جهاز كمبيوتر متصل بهذا التلفزيون عبر ADB مرة واحدة: إما منح الإذن أعلاه، الذي يتيح لشيزوكو تشغيل الخدمة بنفسه، أو إلغاء حظر التبديل مع:\n\n^1</string>
+    <string name="dialog_adb_pairing_accessibility_permission_tv">يمنع أندرويد هذا التبديل للتطبيقات المثبتة خارج متجر التطبيقات، وعلى التلفزيون، معلومات التطبيق ليس لديها خيار \"السماح بإعدادات مقيدة\" لإلغاء حظره. يحتاج جهاز كمبيوتر متصل بهذا التلفزيون عبر ADB مرة واحدة: إما منح الإذن أعلاه، الذي يتيح لKitsu تشغيل الخدمة بنفسه، أو إلغاء حظر التبديل مع:\n\n^1</string>
     <string name="dialog_adb_pairing_accessibility_enable_watch">.</string>
     <string name="dialog_adb_pairing_open_app_info"></string>
     <string name="dialog_adb_pairing_accessibility_enable">يقرأ الإقران التلقائي الرمز من نافذة النظام عبر خدمة إمكانية الوصول الخاصة بـ Kitsu، لذا يجب تفعيلها، وستعمل فقط للفترة المطلوبة: تقوم الخدمة بإيقاف نفسها تلقائياً بمجرد العثور على الرمز، أو بعد دقيقة واحدة لتوفير الطاقة. يقوم Kitsu عادةً بتفعيلها بنفسه، وهذا يتطلب صلاحية WRITE_SECURE_SETTINGS، والتي لم يتم منحها بعد I في حال كان التثبيت جديداً.\n\nقم بتفعيلها في الشاشة التالية، أو اكتب الرمز بنفسك ضمن خيار \"يدوي\"، أو امنح الصلاحية لمرة واحدة:\n\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
@@ -109,13 +109,13 @@
         الأخطاء اللاسلكية\"، ثم انقر على \"إقران الجهاز برمز الاقتران\". أدخل الرمز في الإشعار
         لإكمال عملية الاقتران.</string>
     <string name="adb_pairing_tutorial_content_notification_blocked">تحتاج عملية الاقتران إلى
-        التفاعل مع إشعار من Kitsu. يرجى السماح لشيزوكو بنشر الإخطارات.</string>
+        التفاعل مع إشعار من Kitsu. يرجى السماح لKitsu بنشر الإخطارات.</string>
     <string name="adb_pairing_tutorial_content_miui">قد يحتاج مستخدمو MIUI إلى تبديل نمط الإعلام إلى
         \"Android\" من \"Notification\" - \"Notification Shade\" في إعدادات النظام.</string>
     <string name="adb_pairing_tutorial_content_miui_2">وإلا، فقد لا تتمكن من إدخال رمز الاقتران من
         الإشعار.</string>
-    <string name="adb_pairing_tutorial_content_finish">ارجع إلى شيزوكو وابدأ في شيزوكو.</string>
-    <string name="adb_pairing_tutorial_content_network">يحتاج شيزوكو إلى الوصول إلى الشبكة المحلية.
+    <string name="adb_pairing_tutorial_content_finish">ارجع إلى Kitsu وابدأ في Kitsu.</string>
+    <string name="adb_pairing_tutorial_content_network">يحتاج Kitsu إلى الوصول إلى الشبكة المحلية.
         يتم التحكم به من خلال أذونات الشبكة.</string>
     <string name="adb_pairing_tutorial_content_network_limation_not_foreground">بعض الأنظمة (مثل
         MIUI) تمنع التطبيقات من الوصول إلى الشبكة عند عدم ظهورها، حتى لو كانت تستخدم خدمة الواجهة
@@ -246,7 +246,7 @@
     <string name="rotation_note">يتبع تلقائياً دوران النظام. يبقي اللوحة والأفقية على الشاشة أثناء فتح التطبيق ووضعه مرة أخرى عند مغادرتك.</string>
     <string name="rotation_filter_configured">التكوين</string>
     <string name="rotation_empty">لا توجد تطبيقات لديها وضع دوار.</string>
-    <string name="rotation_needs_shizuku">ابدأ شيزوكو لتغيير الدوران.</string>
+    <string name="rotation_needs_shizuku">ابدأ Kitsu لتغيير الدوران.</string>
     <string name="rotation_mode_title">وضع التدوير</string>
     <string name="rotation_mode_off">Off</string>
     <string name="rotation_mode_off_note">استخدم التوجه الخاص للتطبيق.</string>
@@ -316,7 +316,7 @@
 </string>
     <string name="tab_power">الطاقة</string>
     <string name="power_description">أعد تشغيل الهاتف أو أطفئ الشاشة دون استخدام أزرار الهاتف.</string>
-    <string name="power_needs_shizuku">شغل شيزوكو أولا لإستخدام هذه الخيارات.</string>
+    <string name="power_needs_shizuku">شغل Kitsu أولا لإستخدام هذه الخيارات.</string>
     <string name="power_reboot">إعادة التشغيل</string>
     <string name="power_reboot_summary">إعادة تشغيل الهاتف.</string>
     <string name="power_reboot_confirm">سوف يتم إعادة تشغيل الهاتف الآن. ستفقد أي أعمال غير محفوظة.</string>
@@ -343,7 +343,7 @@
     <string name="power_failed">تعذر تنفيذ %1$s</string>
     <string name="tab_display">الشاشة</string>
     <string name="display_description">غيّر دقة الشاشة وكثافتها ومعدل التحديث. إذا أصبح استخدام الشاشة صعبًا، فانقر على «إعادة الضبط» بجانب زر الإعداد.</string>
-    <string name="display_needs_shizuku">شغّل شيزوكو لعرض أو تعديل هذه الإعدادات.</string>
+    <string name="display_needs_shizuku">شغّل Kitsu لعرض أو تعديل هذه الإعدادات.</string>
     <string name="display_resolution">الدقة</string>
     <string name="display_resolution_summary">حجم الشاشة بالبكسل (العرض × الارتفاع). يغيّر هذا حجم ما يرسمه النظام على الشاشة، وليس الشاشة الفعلية نفسها.</string>
     <string name="display_density">الكثافة</string>
@@ -475,7 +475,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="device_uptime">مدة التشغيل</string>
     <string name="device_memory">الذاكرة</string>
     <string name="device_storage">التخزين</string>
-    <string name="device_shizuku">شيزوكو</string>
+    <string name="device_shizuku">Kitsu</string>
     <string name="device_server">الخادم</string>
     <string name="device_start_method">بدء بواسطة</string>
     <string name="device_transport">طريقة الاتصال
@@ -844,9 +844,9 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <!-- Stealth -->
     <string name="stealth_description">إخفاء Kitsu من التطبيقات التي ترفض التشغيل عند تثبيته. يتم تصدير نسخة تحمل اسم حزمة مختلف من أجل تثبيتها.</string>
     <string name="stealth_warning_compatibility">قد لا تعمل بعض التطبيقات التي تستخدم Kitsu عندما يتم إخفاء Kitsu لأنها تحاول الكشف عما إذا كان Kitsu قد تم تثبيته.</string>
-    <string name="stealth_warning_compatibility_2">كعمل حولك، يمكنك مؤقتاً إلغاء إخفاء شيزوكو، الذي يقوم بتثبيت أشياء باسم الحزمة الأصلي. عند الانتهاء، يمكنك إعادة إخفاء شيزوكو.</string>
+    <string name="stealth_warning_compatibility_2">كعمل حولك، يمكنك مؤقتاً إلغاء إخفاء Kitsu، الذي يقوم بتثبيت أشياء باسم الحزمة الأصلي. عند الانتهاء، يمكنك إعادة إخفاء Kitsu.</string>
     <string name="stealth_warning_compatibility_3">انقر فوق هذه البطاقة لنسخ كتلة كود برمجية يمكنك إرسالها إلى المطور حتى يعمل التحقق \"Kitsu المثبت\" عندما يتم إخفاء Kitsu.</string>
-    <string name="stealth_warning_detection">قد تظل بعض التطبيقات قادرة على الكشف عن شيزوكو حتى عندما تكون مخفية.</string>
+    <string name="stealth_warning_detection">قد تظل بعض التطبيقات قادرة على الكشف عن Kitsu حتى عندما تكون مخفية.</string>
     <string name="stealth_info_reconfigure">سوف تحتاج إلى إعادة الإقران وإعادة تكوين Kitsu بعد تثبيت الإصدار المخفي.</string>
     <string name="stealth_info_rish">قم بإعادة تصدير الملفات بعد تثبيت النسخة المخفية.</string>
     <string name="stealth_info_intents">المستخدمين النوايا: تحديث نواياك مع اسم الحزمة الجديد.</string>
@@ -926,11 +926,11 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="adb_persist_target">منفذ TCP المحدد · %1$d</string>
     <string name="adb_persist_previous">آخر إعدادات مؤكدة · %1$s</string>
     <string name="adb_persist_busy">التحقق من إعدادات ADB…</string>
-    <string name="adb_persist_choose">منفذ ثابت يمكن أن يسمح لشيزوكو بالبدء دون اتصال بعد إعادة التشغيل. اختر كيفية التحقق من الإعدادات. سوف تؤكد أي تغييرات بشكل منفصل.</string>
+    <string name="adb_persist_choose">منفذ ثابت يمكن أن يسمح لKitsu بالبدء دون اتصال بعد إعادة التشغيل. اختر كيفية التحقق من الإعدادات. سوف تؤكد أي تغييرات بشكل منفصل.</string>
     <string name="adb_persist_root">التحقق باستخدام الروت</string>
-    <string name="adb_persist_server">التحقق بواسطة شيزوكو</string>
+    <string name="adb_persist_server">التحقق بواسطة Kitsu</string>
     <string name="adb_persist_via_root">الأسلوب المحدد · الجذر</string>
-    <string name="adb_persist_via_server">الأسلوب المحدد · خادم شيزوكو</string>
+    <string name="adb_persist_via_server">الأسلوب المحدد · خادم Kitsu</string>
     <string name="adb_persist_warning">يمكن الوصول إلى ADB من الشبكة بعد كل إعادة تشغيل. التراجع عن ذلك قد يتطلب الجذر مرة أخرى. تعطيل الثبات لا يغلق منفذ جلسة نشط.</string>
     <string name="adb_persist_overwrite">الإعداد الحالي غير معروف. هذا قد يكتب فوق تكوين موجود.\n\nإعداد جديد · %1$s</string>
     <string name="adb_persist_save">احفظ المنفذ %1$d</string>
@@ -945,14 +945,14 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="adb_persist_cancelled">ولم يحدث أي تغيير.</string>
     <string name="settings_persist_adb_port_summary">يبقي منفذ ADB مفتوحاً بعد كل إعادة تشغيل، حتى يمكن لـ Kitsu أن يبدأ بدون Wi-Fi أو نقطة ساخنة.</string>
     <string name="settings_persist_adb_port_ok">سيبقى ADB Port مفتوحًا بعد اعادة التشغيل</string>
-    <string name="settings_persist_adb_port_refused">لم يسمح اندوريد بذلك، يجب تشغيل شيزوكو كـ \"روت\" أو \"مستخدم نظام\".</string>
-    <string name="settings_persist_adb_port_unavailable">ابدأ شيزوكو أولاً. لا يمكن تغيير هذا الإعداد إلا من خلال شيزوكو.</string>
+    <string name="settings_persist_adb_port_refused">لم يسمح اندوريد بذلك، يجب تشغيل Kitsu كـ \"روت\" أو \"مستخدم نظام\".</string>
+    <string name="settings_persist_adb_port_unavailable">ابدأ Kitsu أولاً. لا يمكن تغيير هذا الإعداد إلا من خلال Kitsu.</string>
     <string name="settings_system_start_method">أسلوب بدء تشغيل النظام</string>
     <string name="settings_system_start_method_exploit">سامسونج (وكيل FOTA)</string>
     <string name="settings_system_start_method_custom">أمر مخصص</string>
     <string name="home_system_title">البدء عبر UID للنظام</string>
-    <string name="home_system_summary">تشغيل شيزوكو كمستخدم للنظام (UID 1000) بدلاً من كمشرف: سامسونج فقط، من خلال وكيل FOTA التي يستخدمها مرسل الإصدار</string>
-    <string name="home_adb_command_summary">بدء تشغيل شيزوكو من جهاز كمبيوتر عبر ADB. انقر لنسخ الأمر</string>
+    <string name="home_system_summary">تشغيل Kitsu كمستخدم للنظام (UID 1000) بدلاً من كمشرف: سامسونج فقط، من خلال وكيل FOTA التي يستخدمها مرسل الإصدار</string>
+    <string name="home_adb_command_summary">بدء تشغيل Kitsu من جهاز كمبيوتر عبر ADB. انقر لنسخ الأمر</string>
     <string name="settings_tcp_mode">وضع TCP</string>
     <string name="settings_tcp_mode_summary">"يسمح لـ Kitsu بإعادة التشغيل دون اتصال Wi-Fi. (يجب
         أن يكون Kitsu قد بدأ مرة واحدة بعد إعادة التشغيل)"</string>
@@ -998,7 +998,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="settings_update_stable">مستقر</string>
     <string name="settings_update_beta">اختباري</string>
     <string name="settings_permissions">الأذونات</string>
-    <string name="settings_permissions_summary">ما يحتاجه شيزوكو وما هو مسموح له</string>
+    <string name="settings_permissions_summary">ما يحتاجه Kitsu وما هو مسموح له</string>
     <string name="permissions_allowed">مسموح</string>
     <string name="permissions_action_allow">السماح</string>
     <string name="permissions_action_settings">الاعدادات</string>
@@ -1008,9 +1008,9 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="permissions_nearby">الأجهزة القريبة</string>
     <string name="permissions_nearby_summary">يجد منفذ التصحيح اللاسلكي على الشبكة الخاصة بك.</string>
     <string name="permissions_hotspot">نقطة اتصال محلية</string>
-    <string name="permissions_hotspot_summary">لنبدأ شيزوكو بدون شبكة Wi-Fi بإنشاء نقطة اتصال محلية.</string>
+    <string name="permissions_hotspot_summary">لنبدأ Kitsu بدون شبكة Wi-Fi بإنشاء نقطة اتصال محلية.</string>
     <string name="permissions_write_secure_settings">كتابة الإعدادات الآمنة</string>
-    <string name="permissions_write_secure_settings_summary">دع شيزوكو يقوم بتشغيل تصحيح الأخطاء اللاسلكية. فقط ADB يمكنه منح هذه الصلاحية.</string>
+    <string name="permissions_write_secure_settings_summary">دع Kitsu يقوم بتشغيل تصحيح الأخطاء اللاسلكية. فقط ADB يمكنه منح هذه الصلاحية.</string>
     <string name="permissions_accessibility">خدمة إمكانية الوصول</string>
     <string name="permissions_accessibility_summary">يقرأ رمز الاقتران تلقائياً.</string>
     <string name="permissions_battery_summary">منع أندرويد من قتل Kitsu في الخلفية.</string>
@@ -1025,27 +1025,27 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="setup_action_skip">تخطي</string>
     <string name="setup_action_continue">متابعة</string>
     <string name="setup_action_done">انجز</string>
-    <string name="setup_welcome_title">مرحبا بكم في شيزوكو-التالي</string>
-    <string name="setup_welcome_body">شيزوكو - التالي يبدأ ويدير خدمة شيزوكو، التي تتيح للتطبيقات استخدام الأذونات التي تحتاج عادة إلى مشرف أو جذر. كل شيء هنا يمكن تغييره لاحقا في الإعدادات.</string>
-    <string name="setup_start_title">كيف ينبغي أن يبدأ شيزوكو؟</string>
+    <string name="setup_welcome_title">مرحبا بكم في Kitsu-التالي</string>
+    <string name="setup_welcome_body">Kitsu - التالي يبدأ ويدير خدمة Kitsu، التي تتيح للتطبيقات استخدام الأذونات التي تحتاج عادة إلى مشرف أو جذر. كل شيء هنا يمكن تغييره لاحقا في الإعدادات.</string>
+    <string name="setup_start_title">كيف ينبغي أن يبدأ Kitsu؟</string>
     <string name="setup_start_body">هذا يقرر المكان الذي تحصل فيه الخدمة على أذوناتها. يمكنك تغييره في وقت لاحق من الإعدادات، تحت أسلوب البدء.</string>
     <string name="setup_root_title">الجذر (Root)</string>
-    <string name="setup_root_body">نقرة واحدة، بدون كابل ولا اقتران. تحتاج إلى مدير جذري يمنح حق الوصول إلى شيزوكو.</string>
+    <string name="setup_root_body">نقرة واحدة، بدون كابل ولا اقتران. تحتاج إلى مدير جذري يمنح حق الوصول إلى Kitsu.</string>
     <string name="setup_wireless_title">تصحيح الأخطاء عن طريق الشبكه اللاسلكية</string>
     <string name="setup_wireless_body">يعمل بدون جذر. يحتاج إلى خيارات المطور واقران لمرة واحدة؛ بعد ذلك يبدأ من التطبيق.</string>
     <string name="setup_usb_title">تصحيح أخطاء USB</string>
-    <string name="setup_usb_body">يعمل بدون جذر. يحتاج إلى منفذ ADB كلاسيكي؛ إذا لم يكن مفتوحا، قم بالاتصال بالحاسوب مرة واحدة لبدء تشغيل شيزوكو.</string>
+    <string name="setup_usb_body">يعمل بدون جذر. يحتاج إلى منفذ ADB كلاسيكي؛ إذا لم يكن مفتوحا، قم بالاتصال بالحاسوب مرة واحدة لبدء تشغيل Kitsu.</string>
     <string name="setup_permissions_title"></string>
     <string name="setup_permissions_body">يمكنك تخطي أي من هذه الخيارات وتغييرها لاحقاً في الإعدادات.</string>
     <string name="settings_run_setup">تشغيل الإعداد مرة أخرى</string>
-    <string name="settings_run_setup_summary">خطوات الترحيب: كيف يبدأ شيزوكو وما يحتاجه</string>
+    <string name="settings_run_setup_summary">خطوات الترحيب: كيف يبدأ Kitsu وما يحتاجه</string>
     <string name="settings_help">المساعدة</string>
     <string name="settings_translate">المشاركة في الترجمة</string>
     <string name="settings_translate_note">ترجم التطبيق على كراودن.</string>
-    <string name="crowdin_url">https://crowdin.com/project/Shizuku-ext</string>
+    <string name="crowdin_url">https://crowdin.com/project/Kitsu-Next</string>
     <string name="settings_report_bug">الإبلاغ عن خطأ</string>
     <string name="settings_support_coffee">اشتري لي قهوة</string>
-    <string name="settings_support_coffee_note">دعم تطوير شيزوكو-القادم</string>
+    <string name="settings_support_coffee_note">دعم تطوير Kitsu-القادم</string>
     <string name="settings_contributors">المساهمون</string>
     <string name="settings_contributors_hint">اسحب لاستكشاف · اقرص لتكبير – اضغط للحصول على التفاصيل</string>
     <!--
@@ -1101,8 +1101,8 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="update_available_version">الإصدار %1$s متاح</string>
     <string name="update_whats_new_title">ما هو الجديد في %1$s</string>
     <string name="update_notification_channel">تحديثات التطبيق</string>
-    <string name="update_notification_title">يتوفر تحديث شيزوكو</string>
-    <string name="update_notification_text">الإصدار %1$s متوفر. انقر لفتح شيزوكو.</string>
+    <string name="update_notification_title">يتوفر تحديث Kitsu</string>
+    <string name="update_notification_text">الإصدار %1$s متوفر. انقر لفتح Kitsu.</string>
     <string name="snackbar_action_update">تحديث</string>
     <!-- Updates -->
     <string name="check_for_updates">تحقق من وجود تحديثات</string>
@@ -1118,7 +1118,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="update_success">اكتمل التحديث</string>
     <string name="update_failed">فشل التحديث</string>
     <!-- Toast -->
-    <string name="toast_pairing_timeout">انتهت مهلة خدمة إقران شيزوكو.</string>
+    <string name="toast_pairing_timeout">انتهت مهلة خدمة إقران Kitsu.</string>
     <!-- Dark Mode Setting Override -->
     <string name="dark_theme">السمة</string>
     <string name="dark_theme_off">الوضع الفاتح دائمًا</string>
@@ -1146,44 +1146,44 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="notification_auth_invalid_title">رمز المصادقة غير صالح</string>
     <string name="notification_auth_invalid_message">تأكد من تطابق الرمز المميز في نيتك مع الرمز الموضح تحت \"عرض النوايا\" في التطبيق.</string>
     <!-- Permission related, appears in system permission UI -->
-    <string name="permission_label">الوصول إلى شيزوكو</string>
-    <string name="permission_description">اسمح للتطبيق باستخدام شيزوكو.</string>
+    <string name="permission_label">الوصول إلى Kitsu</string>
+    <string name="permission_description">اسمح للتطبيق باستخدام Kitsu.</string>
     <string name="permission_warning_template"><![CDATA[هل تريد السماح لـ <b>%1$s</b> بـ %2$s؟]]></string>
     <string name="grant_dialog_button_allow_always">السماح في كل وقت</string>
     <string name="grant_dialog_button_allow_once">السماح مرة واحدة</string>
     <string name="grant_auth_title">أكّد أنّه أنت</string>
-    <string name="grant_auth_subtitle">المصادقة على منح حق الوصول إلى شيزوكو.</string>
+    <string name="grant_auth_subtitle">المصادقة على منح حق الوصول إلى Kitsu.</string>
     <string name="grant_auth_unavailable">إعداد قفل الشاشة أو القياس الحيوي لتأكيد المنح.</string>
     <string name="grant_dialog_button_deny">"منع"</string>
     <!-- Starter -->
     <string name="starter">مفتاح التشغيل</string>
     <string name="start_with_root_failed">لا يمكن بدء الخدمة لأنه لم يتم منح إذن الجذر (الروت) أو قد يكون هذا الجهاز ليس مزوّدًا بحق الوصول إلى الجذر (الروت).</string>
     <!-- WADB Starter -->
-    <string name="wadb_notification_title">بدء شيزوكو…</string>
+    <string name="wadb_notification_title">بدء Kitsu…</string>
     <string name="wadb_notification_wifi_required">في انتظار اتصال Wi-Fi قبل المتابعة</string>
     <string name="wadb_notification_retry">في انتظار إعادة المحاولة</string>
-    <string name="wadb_notification_connecting">بدء تشغيل شيزوكو باستخدام ADB لاسلكي</string>
+    <string name="wadb_notification_connecting">بدء تشغيل Kitsu باستخدام ADB لاسلكي</string>
     <string name="wadb_notification_waiting_for_unlock">افتح الجهاز للمتابعة</string>
     <string name="wadb_notification_forcing_wireless">إبقاء تصحيح أخطاء لاسلكي قيد التشغيل</string>
     <string name="wadb_error_title">حدث خطأ أثناء بدء التشغيل</string>
     <string name="wadb_error_notify_dev">انقر هنا لإعلام المطور.</string>
     <string name="wadb_permission_error_notification_title">خطأ في الإذن</string>
-    <string name="wadb_permission_error_notification_content">يحتاج شيزوكو إلى WRITE_SECURE_SETTINGS
+    <string name="wadb_permission_error_notification_content">يحتاج Kitsu إلى WRITE_SECURE_SETTINGS
         للبدء عند بدء التشغيل. انقر لمعرفة كيفية تفعيله.</string>
     <!-- Shell -->
     <string name="shell_title">واجهة الأوامر (Shell)
 </string>
-    <string name="shell_backend_shizuku">شيزوكو</string>
+    <string name="shell_backend_shizuku">Kitsu</string>
     <string name="shell_backend_root">Root</string>
-    <string name="shell_backend_shizuku_status">معرف شيزوكو، %1$d</string>
+    <string name="shell_backend_shizuku_status">معرف Kitsu، %1$d</string>
     <string name="shell_backend_shizuku_status_short">المستخدم %1$d</string>
     <string name="shell_backend_root_status">الجذر، المعرّف الفريد 0</string>
     <string name="shell_backend_offline">لا يوجد أمر تشغيل نشط</string>
     <string name="shell_backend_offline_short">لا يوجد مشغل</string>
-    <string name="shell_needs_a_backend">ابدأ شيزوكو، أو اختر الروت على جهاز مُرفَّق بوصول الروت: أحد هذين الخيارين ينفذ الأوامر. يعمل الروت عندما يكون شيزوكو مُوقفًا.</string>
+    <string name="shell_needs_a_backend">ابدأ Kitsu، أو اختر الروت على جهاز مُرفَّق بوصول الروت: أحد هذين الخيارين ينفذ الأوامر. يعمل الروت عندما يكون Kitsu مُوقفًا.</string>
     <string name="shell_intro">يعمل كمعرّف المستخدم الذي يعمل به Kitsu (2000 عبر adb، 0 مع صلاحيات الجذر)، لذلك يصل إلى أي شيء يمكن لمعرّف المستخدم هذا الوصول إليه: /sdcard و/system وبيانات التطبيق مع صلاحيات الجذر. يفتح في /sdcard، أمر واحد في كل مرة؛ وبدون وجود tty خلفه، لن تعمل البرامج التي تحتاج إلى محطة طرفية (nano، موجه ssh) هنا.</string>
     <string name="shell_root_granted">الجذر متوفر: الأوامر تعمل كـ uid 0.</string>
-    <string name="shell_root_refused">تم رفض الوصول إلى الجذر، لذا فإن الأوامر سوف تستخدم شيزوكو. منح هذا التطبيق صلاحيات الجذر لاستخدام الروت.</string>
+    <string name="shell_root_refused">تم رفض الوصول إلى الجذر، لذا فإن الأوامر سوف تستخدم Kitsu. منح هذا التطبيق صلاحيات الجذر لاستخدام الروت.</string>
     <string name="shell_search">بحث</string>
     <string name="shell_search_hint">ابحث</string>
     <string name="shell_search_position">%1$d من %2$d</string>
@@ -1227,7 +1227,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="shell_quick_force_stop">إيقاف إجباري</string>
     <string name="shell_adb_prefix_dropped">تشغيل على الجهاز: بادئة adb shell هي ما ستكتبه على جهاز كمبيوتر.</string>
     <string name="shell_adb_host_devices">يسرد الأجهزة المتصلة بجهاز كمبيوتر. هذا هو الجهاز، لذلك لا يوجد شيء لإدراجه: `pm list packages` هو ما هو مثبت عليه.</string>
-    <string name="shell_adb_host_install">التثبيت ينتمي إلى جانب الكمبيوتر من هذا الأمر. هنا نفس المهمة هي <b>pm install /path/to/app.apk</b>، وتشغيل شيزوكو مثل أي أمر آخر.</string>
+    <string name="shell_adb_host_install">التثبيت ينتمي إلى جانب الكمبيوتر من هذا الأمر. هنا نفس المهمة هي <b>pm install /path/to/app.apk</b>، وتشغيل Kitsu مثل أي أمر آخر.</string>
     <string name="shell_adb_host_transfer">هذا يحتاج إلى كمبيوتر في أحد الطرفين. على الجهاز، تُنقل الملفات باستخدام <b>cp</b>، والمسارات هي تلك التي يمكن لهذه الواجهة الوصول إليها.</string>
     <string name="shell_adb_host_generic">هذا هو نصف adb الذي يعمل على جهاز كمبيوتر، وليس لديه ما يعمل عليه من داخل الجهاز. بدلاً من ذلك، قم بتشغيل أمر الجهاز نفسه هنا: <b>adb shell ps</b> و<b>ps</b> هما الشيء نفسه.</string>
     <string name="shell_adb_host_help">هذه هي واجهة الجهاز نفسه وليست adb على جهاز كمبيوتر: يتم تنفيذ الأوامر بمعرّف المستخدم الذي يعمل به Kitsu، واحدًا تلو الآخر. ابدأ باستخدام <b>pm list packages</b> أو <b>dumpsys battery</b> أو المكتبة الموجودة أعلى الإدخال.</string>
@@ -1248,14 +1248,14 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <!-- Watchdog -->
     <string name="watchdog_running">مراقب النظام يعمل</string>
     <string name="watchdog_turn_off">إيقاف التشغيل</string>
-    <string name="watchdog_shizuku_crashed_title">تحطمت شيزوكو مؤخرًا</string>
+    <string name="watchdog_shizuku_crashed_title">تحطمت Kitsu مؤخرًا</string>
     <string name="watchdog_shizuku_crashed_text">أعاد برنامج المراقبة تشغيل الخدمة. انقر لمعرفة
         المزيد عن الحلول الممكنة لمنع الأعطال المستقبلية.</string>
     <string name="watchdog_shizuku_crashed_action_turn_off_alerts">إيقاف التنبيهات</string>
-    <string name="watchdog_shizuku_recovered_title">شيزوكو يعمل مرة أخرى</string>
+    <string name="watchdog_shizuku_recovered_title">Kitsu يعمل مرة أخرى</string>
     <string name="watchdog_shizuku_recovered_text">بدأت المراقبة مرة أخرى بعد توقفها بنفسها.</string>
-    <string name="watchdog_given_up_title">تعذر بدء تشغيل شيزوكو</string>
-    <string name="watchdog_given_up_text">بدأ تشغيل شيزوكو %1$d مرات ولم ينجح. بدء تشغيله مرة أخرى لن يساعد حتى يتم إصلاح السبب.</string>
+    <string name="watchdog_given_up_title">تعذر بدء تشغيل Kitsu</string>
+    <string name="watchdog_given_up_text">بدأ تشغيل Kitsu %1$d مرات ولم ينجح. بدء تشغيله مرة أخرى لن يساعد حتى يتم إصلاح السبب.</string>
     <string name="watchdog_given_up_action_start">البدء بالتشغيل</string>
     <string name="watchdog_not_running_title">لم يتم تشغيل المراقب</string>
     <string name="watchdog_not_running_text">أندرويد لن يسمح له بأن يبدأ بمفرده. انقر لبدئه مرة أخرى.</string>
@@ -1267,13 +1267,13 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="toast_press_back_again">اضغط مرة أخرى للخروج</string>
     <string name="accessibility_service_description">يوفر دعمًا للاقتران للأجهزة (مثل أجهزة
         التلفزيون التي تعمل بنظام أندرويد 14+) التي لا يمكن فيها استخدام الإشعارات أو تقسيم
-        الشاشة.\n\nيُمكّن شيزوكو من استخراج رمز الاقتران من شاشة اقتران تصحيح أخطاء الشبكة
+        الشاشة.\n\nيُمكّن Kitsu من استخراج رمز الاقتران من شاشة اقتران تصحيح أخطاء الشبكة
         اللاسلكية. سيُعطّل تلقائيًا بمجرد العثور على رمز الاقتران.</string>
     <!-- Messages for legacy -->
     <string name="dialog_legacy_not_support_title">%1$s لا يدعم النسخة الحديثة من Kitsu</string>
     <string name="dialog_legacy_not_support_message"><![CDATA[تم إهمال Legacy Kitsu منذ آذار (مارس) 2019. أيضًا ، لا يعمل Kitsu القديم على أنظمة Android الأحدث. <p> يُرجى مطالبة مطور <b> %1$s </b> بالتحديث.]]></string>
     <string name="dialog_requesting_legacy_title">يطلب %1$s تطبيق Kitsu القديم</string>
-    <string name="dialog_requesting_legacy_message"><![CDATA[يحتوي <b> %1$s </b> على دعم Kitsu الحديث ، لكنه يتطلب شيزوكو القديم. قد يكون هذا بسبب عدم تشغيل Kitsu ، يرجى التحقق في تطبيق Kitsu. <p> تم إيقاف Legacy Kitsu منذ آذار (مارس) 2019.]]></string>
+    <string name="dialog_requesting_legacy_message"><![CDATA[يحتوي <b> %1$s </b> على دعم Kitsu الحديث ، لكنه يتطلب Kitsu القديم. قد يكون هذا بسبب عدم تشغيل Kitsu ، يرجى التحقق في تطبيق Kitsu. <p> تم إيقاف Legacy Kitsu منذ آذار (مارس) 2019.]]></string>
     <string name="dialog_requesting_legacy_button_open_shizuku">افتح Kitsu</string>
     <string name="wadb_notification_attempt_now">أعد المحاولة</string>
     <!-- Manage tab -->
@@ -1348,7 +1348,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="app_grant_confirm_ok">السماح</string>
     <string name="app_action_failed">رفض أندرويد هذا. لم يتغير أي شيء.</string>
     <string name="app_ops_note">عمليات التطبيق هي ما تستشيره المنصة نفسها، ويمكن لأداة adb تغيير العمليات المذكورة أدناه. تُعدّ بعض الإمكانات وصولاً خاصًا في إعدادات النظام بدلاً من عمليات التطبيق والوصول إلى جميع الملفات والوصول إلى الاستخدام والتنبيهات الدقيقة وتعديل إعدادات النظام ولا يمكن لأي تطبيق تغييرها.</string>
-    <string name="app_ops_needs_shizuku">ابدأ تشغيل شيزوكو لقراءة وتغيير اذونات التطبيقات.</string>
+    <string name="app_ops_needs_shizuku">ابدأ تشغيل Kitsu لقراءة وتغيير اذونات التطبيقات.</string>
     <string name="app_op_background">تشغيل في الخلفية</string>
     <string name="app_op_background_note">لا تمنعه من العمل في الخلفية.</string>
     <string name="app_op_any_background">التشغيل التلقائي عند الإقلاع</string>
@@ -1400,7 +1400,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="app_action_restore_note">استعادة تطبيق النظام الذي تمت إزالته لهذا المستخدم.</string>
     <string name="app_section_data">بيانات التطبيق</string>
     <string name="app_data_note">تصدير OBB و Android/البيانات. بيانات التطبيق الداخلي تحتاج إلى جذر ولا يتم إدراجها.</string>
-    <string name="app_data_needs_shizuku">بدء تشغيل شيزوكو لتصدير أو استيراد بيانات التطبيق.</string>
+    <string name="app_data_needs_shizuku">بدء تشغيل Kitsu لتصدير أو استيراد بيانات التطبيق.</string>
     <string name="app_data_export">تصدير بيانات التطبيق</string>
     <string name="app_data_export_note">إيقاف التطبيق وحفظ OBB والبيانات الخارجية إلى ملف ZIP.</string>
     <string name="app_data_import">استيراد بيانات التطبيق</string>
@@ -1452,8 +1452,8 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="firewall_mobile_only_off">جميع الشبكات</string>
     <string name="firewall_mobile_only_failed">تعذّر تغيير قاعدة بيانات الجوال</string>
     <string name="firewall_smart_title">تمهيد ذكي</string>
-    <string name="firewall_smart_summary">يسمح مؤقتا للتطبيق المحدد في التركيز أثناء فتح الشاشة. إذا تم قطع المراقبة، يمكن أن يبقى الاستثناء الأخير حتى إعادة الاتصال بشيزوكو.</string>
-    <string name="firewall_smart_running">تطبيق قواعد جدار الحماية الديناميكية أثناء تشغيل شيزوكو</string>
+    <string name="firewall_smart_summary">يسمح مؤقتا للتطبيق المحدد في التركيز أثناء فتح الشاشة. إذا تم قطع المراقبة، يمكن أن يبقى الاستثناء الأخير حتى إعادة الاتصال بKitsu.</string>
+    <string name="firewall_smart_running">تطبيق قواعد جدار الحماية الديناميكية أثناء تشغيل Kitsu</string>
     <string name="firewall_smart_unavailable">في انتظار الوصول إلى جدار الحماية أو اكتشاف التطبيق في المقدمة</string>
     <string name="firewall_smart_restoring">انتظار استعادة كتل الشبكة</string>
     <string name="firewall_smart_stop">إيقاف قواعد جدار الحماية الديناميكية</string>
@@ -1462,7 +1462,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="firewall_mode_summary">اختر كيف يتم حظر التطبيقات المحددة.</string>
     <string name="firewall_default_title">تلقائي</string>
     <string name="firewall_hybrid_title">هجين</string>
-    <string name="firewall_hybrid_summary">اختر سياسة لكل تطبيق محدد. إذا تم قطع الرصد، يمكن أن يبقى الوصول المؤقت حتى إعادة الاتصال بشيزوكو.</string>
+    <string name="firewall_hybrid_summary">اختر سياسة لكل تطبيق محدد. إذا تم قطع الرصد، يمكن أن يبقى الوصول المؤقت حتى إعادة الاتصال بKitsu.</string>
     <string name="firewall_app_always_block">حظر دائماً</string>
     <string name="firewall_app_foreground_only">خدمات الخلفية فقط</string>
     <!-- The three answers every switch outside the app can give. Unknown is its own word: a
@@ -1471,7 +1471,7 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="lab_state_off">Off</string>
     <string name="lab_state_unavailable">غير متوفر</string>
     <!-- The switches in the shade and on the home screen that are not about one app. -->
-    <string name="lab_switch_service">خدمة شيزوكو</string>
+    <string name="lab_switch_service">خدمة Kitsu</string>
     <string name="lab_switch_hiding">اخفاء</string>
     <string name="lab_switch_watchdog">مراقب النظام</string>
     <!-- The three platform settings themselves, and the hiding switches that are about the same
@@ -1533,10 +1533,10 @@ intent:#Intent;action=android.intent.action.VIEW;data=https://example.com;end
     <string name="accessibility_filter_off">Off</string>
     <string name="accessibility_filter_on">On</string>
     <string name="accessibility_no_match">لا توجد خدمة تطابق بحثك.</string>
-    <string name="accessibility_write_failed">لا يمكن تغيير الخدمة. تحقق من أن شيزوكو يعمل.</string>
+    <string name="accessibility_write_failed">لا يمكن تغيير الخدمة. تحقق من أن Kitsu يعمل.</string>
     <string name="accessibility_notification_channel">Accessibility services</string>
     <string name="accessibility_notification_title">خدمات إمكانية الوصول المحفوظة</string>
-    <string name="accessibility_notification_text">شيزوكو-التالي يقوم بتفعيل الخدمات المقفلة مرة أخرى عندما يقوم الأندرويد بتشغيلها.</string>
+    <string name="accessibility_notification_text">Kitsu-التالي يقوم بتفعيل الخدمات المقفلة مرة أخرى عندما يقوم الأندرويد بتشغيلها.</string>
     <string name="wifi_passwords_show">إظهار كلمة المرور</string>
     <string name="wifi_passwords_hide">إخفاء كلمة المرور</string>
     <string name="wifi_passwords_copy">نسخ كلمة المرور</string>

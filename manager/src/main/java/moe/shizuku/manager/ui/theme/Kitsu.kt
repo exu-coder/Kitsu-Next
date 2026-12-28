@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -90,7 +92,7 @@ private fun style(
     lineHeight: Int,
     weight: FontWeight,
     letterSpacing: Float = 0f,
-    align: TextAlign? = null
+    align: TextAlign = TextAlign.Unspecified
 ) = TextStyle(
     fontFamily = KitsuFont,
     fontWeight = weight,
@@ -293,7 +295,7 @@ fun KitsuPageHeader(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
                     tint = Kitsu.TextPrimary,
                     modifier = Modifier.size(22.dp)
